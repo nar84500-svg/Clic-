@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0d0f">
+  <title>Clic — Commence simplement</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <style>
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f6f1ed;
+  background: #0d0d0f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --bg: #0d0d0f;
+  --surface: #171719;
+  --surface-2: #202023;
+  --surface-3: #2a2a2d;
+  --text: #f7f3ef;
+  --muted: #aaa5a7;
+  --line: rgba(255, 255, 255, .1);
+  --cream: #f6eee8;
+  --cream-text: #171519;
+  --lilac: #bd9cff;
+  --lilac-soft: #d4bcff;
+  --coral: #ff817d;
+  --coral-deep: #ef635e;
+  --blue: #a9d8e8;
+  --gold: #e5cb7c;
+  --mint: #a9d8bc;
+  --danger: #f37e78;
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; background: var(--bg); }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--bg); }
+button, input, textarea, select { font: inherit; }
+button { border: 0; cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+.app-shell { min-height: 100vh; background: radial-gradient(circle at 50% -10%, rgba(189, 156, 255, .09), transparent 31rem), var(--bg); color: var(--text); }
+.app-main { width: min(100%, 520px); margin: 0 auto; min-height: 100vh; padding: 30px 20px 116px; }
+.page { animation: page-in .35s ease both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.app-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin: 6px 0 25px; }
+.app-header h1 { margin: 0; font-size: clamp(2.05rem, 9vw, 3.05rem); line-height: .98; letter-spacing: -.065em; font-weight: 800; }
+.app-header p { margin: 8px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.45; }
+.eyebrow { display: block; color: var(--muted); font-size: .71rem; font-weight: 700; text-transform: uppercase; letter-spacing: .15em; line-height: 1.3; }
+.app-header .eyebrow { margin-bottom: 8px; }
+.icon-button { width: 46px; height: 46px; flex: 0 0 46px; display: inline-grid; place-items: center; color: var(--text); background: var(--surface-2); border-radius: 50%; transition: transform .2s ease, background .2s ease; }
+.icon-button:hover { transform: translateY(-2px); background: var(--surface-3); }
+
+.start-card { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 186px; padding: 28px; overflow: hidden; color: #171219; background: var(--lilac); border-radius: 28px; }
+.start-card::after { content: ""; position: absolute; width: 150px; height: 150px; border: 1px solid rgba(21, 15, 28, .14); border-radius: 50%; right: -42px; bottom: -70px; box-shadow: 0 0 0 20px rgba(21, 15, 28, .06), 0 0 0 40px rgba(21, 15, 28, .035); }
+.start-card .eyebrow { color: rgba(23, 18, 28, .58); }
+.start-card h2 { margin: 10px 0 0; font-size: 1.9rem; line-height: 1.05; letter-spacing: -.05em; }
+.start-button { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 16px 23px; color: #fff; background: #171519; border-radius: 999px; font-size: 1rem; font-weight: 800; letter-spacing: .02em; transition: transform .2s ease, box-shadow .2s ease; }
+.start-button:hover { transform: scale(1.04); box-shadow: 0 11px 22px rgba(24, 16, 30, .18); }
+
+.soft-card, .resume-card, .task-card, .chart-card, .goal-card, .empty-inline, .profile-hero, .name-editor, .profile-menu, .offline-note { border: 1px solid var(--line); }
+.soft-card { display: flex; gap: 14px; margin-top: 16px; padding: 18px; background: var(--cream); color: var(--cream-text); border-radius: var(--radius); }
+.card-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; color: #20171d; border-radius: 14px; }
+.card-icon.coral { background: var(--coral); }
+.card-copy { min-width: 0; flex: 1; }
+.card-heading, .progress-line, .section-title, .task-meta, .chart-heading, .goal-head, .setting-row, .settings-link, .task-card-top, .modal-head, .field-label { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.card-heading h3, .card-heading button { margin: 0; }
+.card-heading h3 { font-size: 1.05rem; letter-spacing: -.02em; }
+.card-heading button, .section-title button { display: inline-flex; align-items: center; gap: 3px; color: inherit; background: transparent; font-size: .82rem; }
+.card-copy p { margin: 8px 0 11px; color: rgba(23, 21, 25, .68); font-size: .86rem; }
+.progress-line { gap: 13px; }
+.progress-line strong { min-width: 32px; font-size: .78rem; text-align: right; }
+.progress-track { width: 100%; height: 8px; overflow: hidden; background: rgba(255, 255, 255, .11); border-radius: 999px; }
+.soft-card .progress-track { background: rgba(24, 17, 25, .1); }
+.progress-track span { display: block; height: 100%; background: var(--lilac); border-radius: inherit; transition: width .4s ease; }
+.progress-track.coral span { background: var(--coral-deep); }
+.progress-track.mint span { background: var(--mint); }
+
+.resume-card { display: flex; align-items: center; gap: 13px; margin-top: 14px; padding: 15px 16px; color: #181319; background: var(--lilac-soft); border-color: transparent; border-radius: var(--radius); }
+.resume-card.active { box-shadow: inset 4px 0 var(--coral); }
+.resume-mark { width: 38px; height: 38px; display: grid; place-items: center; flex: 0 0 38px; background: rgba(255,255,255,.5); border-radius: 50%; }
+.resume-copy { min-width: 0; flex: 1; }
+.resume-copy h3 { margin: 3px 0 2px; font-size: .98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.resume-copy p { margin: 0; color: rgba(24, 19, 25, .66); font-size: .78rem; }
+.resume-card .eyebrow { color: rgba(24, 19, 25, .58); }
+.text-action { display: inline-flex; align-items: center; gap: 2px; color: #211a24; background: transparent; font-size: .84rem; font-weight: 700; }
+
+.section-title { margin: 26px 4px 12px; }
+.section-title h2 { margin: 0; font-size: 1.28rem; line-height: 1.1; letter-spacing: -.04em; }
+.section-title button { color: var(--muted); }
+.compact-task-list { overflow: hidden; background: var(--cream); color: var(--cream-text); border-radius: 20px; }
+.compact-task { display: flex; align-items: center; gap: 11px; min-height: 64px; padding: 10px 14px; border-bottom: 1px solid rgba(30, 20, 24, .1); }
+.compact-task:last-child { border-bottom: 0; }
+.compact-task svg:last-child { margin-left: auto; }
+.check-button { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 28px; color: #292027; background: transparent; border-radius: 50%; }
+.check-button svg { stroke-width: 1.8; }
+.check-button.large { width: 38px; height: 38px; flex-basis: 38px; }
+.check-button.large svg { stroke-width: 2; }
+.compact-copy { min-width: 0; }
+.compact-copy h3, .compact-copy p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.compact-copy h3 { font-size: .91rem; }
+.compact-copy p { margin-top: 4px; color: #70686a; font-size: .75rem; }
+.round-add { width: 42px; height: 42px; display: grid; place-items: center; color: #1a1518; background: var(--coral); border-radius: 50%; }
+.empty-inline { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px; background: var(--surface); border-radius: 20px; }
+.empty-inline h3 { margin: 4px 0 3px; font-size: .98rem; }
+.empty-inline p { max-width: 240px; margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.tools-heading { margin-top: 27px; }
+.tool-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.mini-tool, .tool-tile { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; min-height: 108px; padding: 16px; color: #19141c; border-radius: 21px; transition: transform .2s ease; }
+.mini-tool:hover, .tool-tile:hover, .feature-tile:hover, .device-banner:hover { transform: translateY(-3px); }
+.mini-tool span, .tool-tile strong { font-size: .89rem; line-height: 1.1; letter-spacing: -.025em; text-align: left; }
+.mini-tool.lilac, .tool-tile.lilac { background: var(--lilac); }
+.mini-tool.blue, .tool-tile.blue { background: var(--blue); }
+.mini-tool.gold, .tool-tile.gold { background: var(--gold); }
+
+.search-field { display: flex; align-items: center; gap: 11px; padding: 0 17px; min-height: 56px; color: #292328; background: var(--cream); border-radius: 999px; }
+.search-field input { width: 100%; min-width: 0; color: var(--cream-text); background: transparent; border: 0; outline: none; }
+.search-field input::placeholder { color: #807679; }
+.filter-row { display: flex; gap: 8px; margin: 18px 0 25px; overflow-x: auto; scrollbar-width: none; }
+.filter-row::-webkit-scrollbar { display: none; }
+.filter-row button { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; padding: 11px 15px; color: var(--muted); background: var(--surface-2); border-radius: 999px; font-size: .82rem; white-space: nowrap; }
+.filter-row button span { opacity: .55; }
+.filter-row button.selected { color: #19141c; background: var(--lilac); }
+.task-list { display: grid; gap: 12px; }
+.task-card { padding: 16px; background: var(--cream); color: var(--cream-text); border-radius: var(--radius); transition: transform .2s ease, opacity .2s ease; }
+.task-card:hover { transform: translateY(-2px); }
+.task-card.completed { opacity: .68; }
+.task-card-top { align-items: flex-start; }
+.task-card-title { min-width: 0; flex: 1; }
+.task-card-title h3 { margin: 3px 0 4px; font-size: 1.02rem; letter-spacing: -.025em; }
+.task-card-title p { margin: 0; color: #70686a; font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task-card .icon-button { color: #51494c; background: rgba(25, 20, 22, .07); }
+.task-meta { justify-content: flex-start; flex-wrap: wrap; margin: 14px 0 0 48px; color: #70686a; font-size: .75rem; }
+.task-meta span, .task-meta button { display: inline-flex; align-items: center; gap: 5px; }
+.task-meta button { margin-left: auto; padding: 8px 11px; color: #20181d; background: rgba(25, 20, 22, .09); border-radius: 999px; font-size: .75rem; font-weight: 700; }
+.steps-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; margin: 16px 0 9px; padding: 0; color: #5c5256; background: transparent; font-size: .79rem; }
+.steps-toggle span { display: inline-flex; align-items: center; gap: 7px; }
+.rotate { transform: rotate(180deg); }
+.steps-list { display: grid; gap: 9px; padding: 11px 0 2px 2px; }
+.step-row { display: flex; align-items: center; gap: 9px; color: #3f373a; font-size: .81rem; }
+.step-check { width: 19px; height: 19px; display: grid; place-items: center; flex: 0 0 19px; color: #1e171d; background: transparent; border: 1.5px solid #5e5558; border-radius: 6px; }
+.step-check.done { background: var(--lilac); border-color: var(--lilac); }
+.done-text { text-decoration: line-through; opacity: .55; }
+.task-actions { display: flex; justify-content: flex-end; gap: 13px; margin: 13px 0 0 48px; padding-top: 11px; border-top: 1px solid rgba(30, 20, 24, .1); }
+.task-actions button { display: inline-flex; align-items: center; gap: 5px; color: #70686a; background: transparent; font-size: .73rem; }
+.floating-add { margin: 20px auto 0; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 17px; border-radius: 999px; font-size: .86rem; font-weight: 750; transition: transform .2s ease, opacity .2s ease; }
+.button:hover { transform: translateY(-2px); }
+.button-dark { color: #f8f2ee; background: #171519; }
+.button-coral { color: #21161c; background: var(--coral); }
+.button-ghost { color: var(--text); background: var(--surface-2); }
+.button.small { min-height: 35px; padding: 0 13px; font-size: .75rem; }
+.button.full { width: 100%; min-height: 52px; margin-top: 7px; }
+
+.section-eyebrow { margin: 5px 2px 12px; }
+.productivity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tool-tile { min-height: 148px; }
+.tool-tile strong { font-size: .95rem; }
+.two-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.feature-tile { display: flex; align-items: flex-start; gap: 11px; min-height: 126px; padding: 17px 14px; color: var(--cream-text); background: var(--cream); border-radius: 20px; text-align: left; transition: transform .2s ease; }
+.feature-tile > div { min-width: 0; flex: 1; }
+.feature-tile strong, .feature-tile span { display: block; }
+.feature-tile strong { margin-top: 2px; font-size: .91rem; }
+.feature-tile span { margin-top: 7px; color: #736a6e; font-size: .77rem; line-height: 1.3; }
+.feature-tile > svg:last-child { margin-left: auto; }
+.device-banner { display: flex; align-items: center; gap: 14px; width: 100%; padding: 18px; color: #1b161b; background: var(--coral); border-radius: 22px; text-align: left; transition: transform .2s ease; }
+.device-banner > div { flex: 1; }
+.device-banner strong, .device-banner span { display: block; }
+.device-banner span { margin-top: 5px; font-size: .78rem; opacity: .7; }
+
+.period-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 25px; }
+.period-tabs button { min-height: 44px; color: var(--muted); background: var(--surface-2); border-radius: 999px; font-weight: 650; }
+.period-tabs button.selected { color: #1a1420; background: var(--lilac); }
+.stats-top { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat-card { min-height: 170px; padding: 18px; border-radius: 23px; }
+.stat-card svg { margin-bottom: 19px; }
+.stat-card span, .stat-card small, .stat-card strong { display: block; }
+.stat-card span { font-weight: 700; font-size: .82rem; }
+.stat-card strong { margin-top: 9px; font-size: 1.85rem; line-height: 1; letter-spacing: -.065em; }
+.stat-card small { margin-top: 11px; color: #70676a; font-size: .73rem; line-height: 1.35; }
+.stat-card.cream { color: #1c171c; background: var(--cream); }
+.stat-card.lilac { color: #1c1521; background: var(--lilac); }
+.chart-card { position: relative; margin-top: 13px; padding: 19px 17px 14px; overflow: hidden; background: var(--surface-2); border-radius: 23px; }
+.chart-heading { align-items: flex-start; }
+.chart-heading h2 { margin: 7px 0 0; font-size: 1.08rem; letter-spacing: -.035em; }
+.chart-heading > strong { font-size: .94rem; }
+.bar-chart { display: flex; align-items: flex-end; justify-content: space-between; gap: 9px; height: 165px; margin-top: 27px; padding: 0 6px; border-bottom: 1px solid rgba(255,255,255,.15); background: repeating-linear-gradient(to bottom, transparent 0, transparent 40px, rgba(255,255,255,.08) 41px, transparent 42px); }
+.bar-column { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; width: 100%; height: 100%; }
+.bar-column span { color: var(--muted); font-size: .69rem; }
+.bar-value { width: 75%; min-height: 5px; background: var(--lilac); border-radius: 7px 7px 2px 2px; transition: height .4s ease; }
+.chart-empty { position: absolute; inset: 96px 16px auto; color: rgba(255,255,255,.43); font-size: .78rem; text-align: center; }
+.indicator-list { display: grid; gap: 7px; }
+.indicator { display: flex; align-items: center; gap: 13px; min-height: 55px; padding: 0 16px; color: var(--cream-text); background: var(--cream); border-radius: 18px; }
+.indicator strong { flex: 1; font-size: .86rem; }
+.indicator span { font-size: .84rem; font-weight: 700; }
+.goal-card { margin-top: 14px; padding: 18px; background: var(--surface); border-radius: 22px; }
+.goal-head { align-items: flex-start; margin-bottom: 16px; }
+.goal-head h2 { margin: 6px 0 0; font-size: 1.08rem; letter-spacing: -.035em; }
+.goal-head input { width: 65px; padding: 7px; color: var(--text); background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; text-align: center; }
+.goal-card p { margin: 10px 0 0; color: var(--muted); font-size: .74rem; }
+
+.profile-hero { display: flex; align-items: center; gap: 14px; padding: 20px; background: var(--lilac); color: #1a1420; border-color: transparent; border-radius: 25px; }
+.avatar { display: grid; place-items: center; width: 63px; height: 63px; flex: 0 0 63px; color: #f8f3ee; background: #171519; border-radius: 50%; font-size: 1.55rem; font-weight: 800; }
+.profile-hero h2 { margin: 4px 0; font-size: 1.3rem; letter-spacing: -.04em; }
+.profile-hero p { margin: 0; color: rgba(26,20,32,.65); font-size: .8rem; }
+.profile-hero .eyebrow { color: rgba(26,20,32,.58); }
+.name-editor { display: flex; align-items: flex-end; gap: 9px; margin-top: 12px; padding: 13px; background: var(--surface); border-radius: 18px; }
+.name-editor label, .form-stack label, .form-grid label { display: flex; flex-direction: column; gap: 7px; flex: 1; color: var(--muted); font-size: .74rem; font-weight: 700; }
+.name-editor input, .form-stack input, .form-stack textarea, .form-stack select, .form-grid input, .form-grid select { width: 100%; padding: 10px 11px; color: var(--text); background: var(--surface-2); border: 1px solid var(--line); border-radius: 11px; outline: none; }
+.name-editor .button { min-height: 40px; padding: 0 12px; }
+.profile-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+.profile-stats div { padding: 15px 11px; background: var(--surface); border-radius: 17px; text-align: center; }
+.profile-stats strong, .profile-stats span { display: block; }
+.profile-stats strong { font-size: 1.35rem; letter-spacing: -.05em; }
+.profile-stats span { margin-top: 6px; color: var(--muted); font-size: .69rem; }
+.profile-menu { overflow: hidden; background: var(--surface); border-radius: 20px; }
+.profile-menu button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 0 16px; color: var(--text); background: transparent; border-bottom: 1px solid var(--line); text-align: left; }
+.profile-menu button:last-child { border-bottom: 0; }
+.profile-menu span { flex: 1; font-size: .85rem; }
+.offline-note { display: flex; align-items: center; gap: 9px; margin-top: 14px; padding: 13px 15px; color: var(--muted); background: var(--surface); border-radius: 16px; font-size: .75rem; }
+
+.bottom-nav { position: fixed; z-index: 20; left: 50%; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); width: min(100% - 24px, 496px); padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: rgba(25, 25, 27, .93); border: 1px solid rgba(255,255,255,.08); border-bottom: 0; border-radius: 27px 27px 0 0; backdrop-filter: blur(18px); }
+.bottom-nav button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; padding: 7px 3px; color: var(--muted); background: transparent; font-size: .65rem; }
+.bottom-nav button::before { content: ""; position: absolute; top: -10px; width: 31px; height: 3px; background: transparent; border-radius: 99px; }
+.bottom-nav button.active { color: var(--lilac); }
+.bottom-nav button.active::before { background: var(--lilac); }
+.bottom-nav button.active svg { stroke-width: 2.5; }
+
+.modal-backdrop { position: fixed; z-index: 50; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding: 14px; background: rgba(3, 3, 5, .72); backdrop-filter: blur(10px); animation: backdrop-in .2s ease both; }
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+.modal-sheet { width: min(100%, 520px); max-height: calc(100vh - 28px); overflow-y: auto; padding: 22px 18px 18px; color: var(--text); background: #18181b; border: 1px solid rgba(255,255,255,.1); border-radius: 28px; animation: sheet-in .28s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+.modal-sheet.wide { width: min(100%, 560px); }
+.modal-head { align-items: flex-start; margin-bottom: 22px; }
+.modal-head h2 { margin: 0; font-size: 1.5rem; letter-spacing: -.05em; }
+.modal-head p { margin: 6px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.modal-head .icon-button { width: 38px; height: 38px; flex-basis: 38px; }
+.form-stack { display: grid; gap: 15px; }
+.form-stack textarea { resize: vertical; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.muted { color: #8f898b; font-weight: 500; }
+.form-section { padding: 15px; background: var(--surface-2); border-radius: 17px; }
+.form-section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+.form-section-head strong, .form-section-head span { display: block; }
+.form-section-head strong { font-size: .88rem; }
+.form-section-head span { margin-top: 4px; color: var(--muted); font-size: .74rem; }
+.step-input { display: flex; gap: 7px; }
+.step-input input { flex: 1; color: var(--text); background: #303034; border: 1px solid var(--line); }
+.step-input button { width: 40px; display: grid; place-items: center; color: #1d1720; background: var(--lilac); border-radius: 11px; }
+.draft-steps { display: grid; gap: 8px; margin-top: 11px; }
+.draft-steps > div { display: flex; align-items: center; gap: 7px; color: var(--muted); }
+.draft-steps span { width: 18px; font-size: .75rem; text-align: center; }
+.draft-steps input { flex: 1; padding: 8px 9px; color: var(--text); background: #303034; border: 0; border-radius: 9px; font-size: .78rem; }
+.draft-steps button { display: grid; place-items: center; color: var(--muted); background: transparent; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 3px; }
+.session-form { display: grid; gap: 20px; }
+.session-intro { display: flex; align-items: center; gap: 12px; padding: 14px; background: var(--surface-2); border-radius: 17px; }
+.session-orb { width: 42px; height: 42px; display: grid; place-items: center; color: #1a1420; background: var(--lilac); border-radius: 13px; }
+.session-intro strong, .session-intro span { display: block; }
+.session-intro strong { font-size: .86rem; }
+.session-intro span { margin-top: 3px; color: var(--muted); font-size: .74rem; }
+.field-group { display: grid; gap: 10px; }
+.field-label { color: var(--muted); font-size: .75rem; }
+.field-label strong { color: var(--text); font-size: .88rem; }
+.duration-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+.duration-pills > button { min-width: 48px; min-height: 40px; color: var(--muted); background: var(--surface-2); border-radius: 11px; font-size: .78rem; }
+.duration-pills > button.selected { color: #1a1420; background: var(--lilac); font-weight: 700; }
+.custom-duration { display: flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 10px; color: var(--muted); background: var(--surface-2); border-radius: 11px; font-size: .76rem; }
+.custom-duration.active { box-shadow: 0 0 0 1px var(--lilac); }
+.custom-duration input { width: 50px; padding: 0; color: var(--text); background: transparent; border: 0; outline: 0; text-align: center; }
+.session-task-list { display: grid; gap: 7px; max-height: 180px; overflow: auto; }
+.session-task-list button { display: flex; align-items: center; gap: 10px; padding: 11px; color: var(--text); background: var(--surface-2); border: 1px solid transparent; border-radius: 13px; text-align: left; }
+.session-task-list button.selected { border-color: var(--lilac); }
+.session-task-list button > span:nth-child(2) { min-width: 0; flex: 1; }
+.session-task-list strong, .session-task-list small { display: block; }
+.session-task-list strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8rem; }
+.session-task-list small { margin-top: 3px; color: var(--muted); font-size: .68rem; }
+.session-task-check { width: 20px; height: 20px; display: grid; place-items: center; flex: 0 0 20px; color: #1b1720; border: 1px solid var(--muted); border-radius: 6px; }
+.session-task-list button.selected .session-task-check { background: var(--lilac); border-color: var(--lilac); }
+.setting-row { padding-top: 14px; border-top: 1px solid var(--line); }
+.setting-row strong, .setting-row span { display: block; }
+.setting-row strong { font-size: .82rem; }
+.setting-row span { margin-top: 4px; color: var(--muted); font-size: .7rem; }
+.toggle { position: relative; width: 44px; height: 26px; flex: 0 0 44px; padding: 3px; background: #404044; border-radius: 999px; transition: background .2s ease; }
+.toggle span { display: block; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: transform .2s ease; }
+.toggle.on { background: var(--lilac); }
+.toggle.on span { transform: translateX(18px); }
+.stepper { display: flex; align-items: center; gap: 10px; padding: 4px; background: var(--surface-2); border-radius: 12px; }
+.stepper button { width: 26px; height: 26px; display: grid; place-items: center; color: var(--text); background: var(--surface-3); border-radius: 8px; }
+.stepper strong { min-width: 16px; text-align: center; font-size: .83rem; }
+
+.focus-screen { min-height: 100vh; display: flex; flex-direction: column; padding: 28px 22px 30px; background: radial-gradient(circle at 50% 25%, rgba(189,156,255,.13), transparent 25rem), var(--bg); }
+.focus-top { display: flex; align-items: center; justify-content: space-between; }
+.brand-mark { font-weight: 800; font-size: 1.3rem; letter-spacing: -.06em; }
+.focus-top button { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); background: transparent; font-size: .77rem; }
+.focus-content { width: min(100%, 460px); margin: auto; text-align: center; }
+.focus-content > .eyebrow { color: var(--lilac); }
+.focus-timer { margin-top: 17px; font-size: clamp(4.6rem, 22vw, 8rem); font-weight: 300; letter-spacing: -.09em; line-height: 1; }
+.focus-ring-label { margin-top: 12px; color: var(--muted); font-size: .84rem; }
+.focus-task { display: flex; align-items: center; gap: 12px; margin-top: 46px; padding: 18px; color: #1d1720; background: var(--cream); border-radius: 20px; text-align: left; }
+.focus-task-icon { width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 42px; background: var(--lilac); border-radius: 14px; }
+.focus-task h2 { margin: 4px 0; font-size: 1.08rem; letter-spacing: -.035em; }
+.focus-task p { margin: 0; color: #756c70; font-size: .8rem; line-height: 1.35; }
+.focus-task .eyebrow { color: #857b80; }
+.focus-progress { margin-top: 18px; text-align: left; }
+.focus-progress > div { display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--muted); font-size: .73rem; }
+.focus-progress strong { color: var(--text); }
+.focus-actions { display: grid; gap: 9px; margin-top: 26px; }
+.focus-main-button, .focus-secondary-button { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 54px; border-radius: 18px; font-weight: 750; }
+.focus-main-button { color: #211a25; background: var(--lilac); }
+.focus-secondary-button { color: var(--text); background: var(--surface-2); }
+.focus-footer-actions { display: flex; justify-content: center; gap: 18px; margin-top: 27px; }
+.focus-footer-actions button { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); background: transparent; font-size: .73rem; }
+
+.block-options { display: grid; gap: 9px; }
+.block-options > button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 12px; color: var(--text); background: var(--surface-2); border-radius: 16px; text-align: left; }
+.block-options > button > div:nth-child(2) { min-width: 0; flex: 1; }
+.option-icon { width: 40px; height: 40px; display: grid; place-items: center; flex: 0 0 40px; color: #1d1720; border-radius: 12px; }
+.option-icon.lilac { background: var(--lilac); }
+.option-icon.blue { background: var(--blue); }
+.option-icon.gold { background: var(--gold); }
+.block-options strong, .block-options span { display: block; }
+.block-options strong { font-size: .82rem; }
+.block-options span { margin-top: 4px; color: var(--muted); font-size: .72rem; line-height: 1.35; }
+
+.history-list, .quest-list { display: grid; gap: 8px; }
+.filter-row.compact { margin: 0 0 17px; }
+.history-item { display: flex; align-items: center; gap: 11px; padding: 12px; background: var(--surface-2); border-radius: 15px; }
+.history-date { width: 41px; flex: 0 0 41px; padding: 6px 0; color: #1c1721; background: var(--lilac); border-radius: 11px; text-align: center; }
+.history-date strong, .history-date span { display: block; }
+.history-date strong { font-size: 1.05rem; line-height: 1; }
+.history-date span { margin-top: 3px; font-size: .61rem; text-transform: uppercase; }
+.history-item > div:nth-child(2) { min-width: 0; flex: 1; }
+.history-item > div:nth-child(2) strong, .history-item > div:nth-child(2) span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.history-item > div:nth-child(2) strong { font-size: .78rem; }
+.history-item > div:nth-child(2) span { margin-top: 5px; color: var(--muted); font-size: .69rem; }
+.status-pill { padding: 5px 7px; border-radius: 999px; font-size: .61rem; }
+.status-pill.completed { color: #13231b; background: var(--mint); }
+.status-pill.stopped { color: #342013; background: var(--gold); }
+.quest-item { display: flex; align-items: center; gap: 11px; padding: 12px; background: var(--surface-2); border-radius: 15px; }
+.quest-item.complete { background: rgba(189,156,255,.12); }
+.quest-icon { width: 39px; height: 39px; display: grid; place-items: center; flex: 0 0 39px; color: #1d1720; background: var(--lilac); border-radius: 12px; }
+.quest-main { min-width: 0; flex: 1; }
+.quest-main > div { display: flex; justify-content: space-between; gap: 8px; }
+.quest-main strong, .quest-main span { display: block; }
+.quest-main strong { font-size: .79rem; }
+.quest-main span { margin-top: 3px; color: var(--muted); font-size: .68rem; }
+.quest-main b { color: var(--lilac); font-size: .7rem; }
+.quest-main .progress-track { height: 5px; margin-top: 10px; }
+.badge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+.badge-card { position: relative; min-height: 133px; padding: 14px; color: var(--muted); background: var(--surface-2); border-radius: 17px; }
+.badge-card.unlocked { color: var(--text); background: rgba(189,156,255,.14); }
+.badge-icon { width: 43px; height: 43px; display: grid; place-items: center; margin-bottom: 13px; color: var(--muted); background: var(--surface-3); border-radius: 14px; }
+.badge-card.unlocked .badge-icon { color: #201829; background: var(--lilac); }
+.badge-card strong, .badge-card span { display: block; }
+.badge-card strong { font-size: .79rem; }
+.badge-card span { margin-top: 5px; font-size: .65rem; line-height: 1.3; }
+.badge-card > svg:last-child { position: absolute; top: 14px; right: 14px; color: var(--mint); }
+
+.device-preview { display: grid; place-items: center; padding: 17px; background: var(--surface-2); border-radius: 20px; text-align: center; }
+.device-shape { position: relative; width: 165px; height: 96px; display: grid; place-items: center; background: #25252a; border: 1px solid #3d3d44; border-radius: 34px; box-shadow: inset 0 0 0 7px #1c1c20, 0 16px 34px rgba(0,0,0,.25); }
+.device-dot { position: absolute; top: 16px; right: 23px; width: 7px; height: 7px; background: var(--coral); border-radius: 50%; }
+.device-button { width: 41px; height: 41px; background: var(--lilac); border-radius: 50%; box-shadow: 0 3px 0 #8b6bc5; }
+.device-status { display: flex; align-items: center; gap: 7px; margin-top: 17px; color: var(--muted); font-size: .76rem; }
+.status-dot { width: 8px; height: 8px; background: var(--coral); border-radius: 50%; }
+.device-preview p { max-width: 330px; margin: 11px 0 0; color: var(--muted); font-size: .73rem; line-height: 1.45; }
+.device-actions { display: flex; gap: 8px; margin-top: 13px; }
+.device-actions .button { flex: 1; }
+.command-list { display: grid; gap: 8px; margin-top: 18px; }
+.command-list div { display: flex; align-items: center; justify-content: space-between; padding: 11px 13px; background: var(--surface-2); border-radius: 13px; }
+.command-list span { color: var(--muted); font-size: .72rem; }
+.command-list strong { font-size: .77rem; }
+.connection-help { display: flex; gap: 9px; margin-top: 16px; padding: 12px; color: var(--muted); background: rgba(169,216,232,.1); border-radius: 14px; font-size: .72rem; line-height: 1.4; }
+
+.settings-stack { display: grid; gap: 12px; }
+.settings-block { padding: 14px; background: var(--surface-2); border-radius: 17px; }
+.settings-block-title { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.settings-block-title strong { font-size: .84rem; }
+.theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.theme-choice { display: grid; gap: 6px; place-items: center; padding: 8px 4px; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 11px; font-size: .65rem; }
+.theme-choice span { width: 31px; height: 31px; border-radius: 50%; }
+.theme-choice.night span { background: #0d0d0f; border: 4px solid #38383d; }
+.theme-choice.dawn span { background: #e8cfbf; }
+.theme-choice.mint span { background: #a9d8bc; }
+.theme-choice.slate span { background: #a9c5df; }
+.theme-choice.selected { color: var(--text); border-color: var(--lilac); }
+.settings-link { padding: 13px 1px; border-top: 1px solid var(--line); }
+.setting-with-icon { display: flex; align-items: flex-start; gap: 10px; }
+.settings-link strong, .settings-link span { display: block; }
+.settings-link strong { font-size: .81rem; }
+.settings-link span { margin-top: 4px; color: var(--muted); font-size: .7rem; line-height: 1.35; }
+.setting-with-icon > div { max-width: 255px; }
+.danger-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; margin-top: 6px; color: var(--danger); background: rgba(243,126,120,.1); border-radius: 12px; font-size: .76rem; }
+.help-content { text-align: center; }
+.help-mark { width: 58px; height: 58px; display: grid; place-items: center; margin: 4px auto 17px; color: #1e1725; background: var(--lilac); border-radius: 18px; }
+.help-content h3 { margin: 0; font-size: 1.15rem; letter-spacing: -.03em; }
+.help-content > p { margin: 10px auto 20px; color: var(--muted); font-size: .8rem; line-height: 1.5; }
+.help-principles { display: grid; gap: 8px; text-align: left; }
+.help-principles div { display: flex; align-items: center; gap: 9px; padding: 11px 13px; background: var(--surface-2); border-radius: 13px; font-size: .78rem; }
+
+.empty-state { padding: 38px 20px; color: var(--muted); background: var(--surface); border-radius: 22px; text-align: center; }
+.empty-icon { width: 48px; height: 48px; display: grid; place-items: center; margin: 0 auto 15px; color: #1e1725; background: var(--lilac); border-radius: 15px; }
+.empty-state h3 { margin: 0; color: var(--text); font-size: 1rem; }
+.empty-state p { max-width: 270px; margin: 7px auto 17px; font-size: .77rem; line-height: 1.45; }
+.toast { position: fixed; z-index: 80; left: 50%; bottom: 91px; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 32px); padding: 12px 15px; color: #1c1720; background: var(--lilac); border-radius: 999px; box-shadow: 0 12px 30px rgba(0,0,0,.25); transform: translateX(-50%); animation: toast-in .25s ease both; font-size: .76rem; font-weight: 750; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+.theme-dawn { --bg: #f0e8e2; --surface: #e6dcd5; --surface-2: #ddd1c9; --surface-3: #d1c2ba; --text: #201b1e; --muted: #72676a; --line: rgba(32, 27, 30, .12); --cream: #fff9f4; --cream-text: #211b1f; }
+.theme-mint { --bg: #10201d; --surface: #17302b; --surface-2: #204039; --surface-3: #2c534a; --text: #eef8f1; --muted: #a5bcb2; --line: rgba(255,255,255,.1); --lilac: #bde5cb; --lilac-soft: #cbebd5; }
+.theme-slate { --bg: #111923; --surface: #1a2733; --surface-2: #233342; --surface-3: #304456; --text: #f0f5f9; --muted: #a8b7c4; --line: rgba(255,255,255,.1); --lilac: #a9c5df; --lilac-soft: #c5d8e9; }
+.theme-dawn .app-shell { background: var(--bg); }
+
+@media (min-width: 700px) {
+  .app-main { padding-top: 48px; padding-bottom: 60px; }
+  .bottom-nav { bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.08); border-radius: 27px; }
+}
+@media (max-width: 390px) {
+  .app-main { padding-left: 15px; padding-right: 15px; }
+  .start-card { padding: 22px 18px; }
+  .start-card h2 { font-size: 1.65rem; }
+  .start-button { padding: 14px 17px; }
+  .stats-top { gap: 7px; }
+  .stat-card { padding: 14px 12px; }
+  .stat-card strong { font-size: 1.55rem; }
+  .feature-tile { padding: 14px 11px; }
+  .feature-tile strong { font-size: .82rem; }
+}
+
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel" data-presets="typescript,react" data-filename="app.tsx">
+
+const { useEffect, useMemo, useState } = React;
+function makeIconComponent(iconName) {
+  const pascal = iconName;
+  const camel = iconName.charAt(0).toLowerCase() + iconName.slice(1);
+  const kebab = iconName.replace(/[A-Z]/g, (m, i) => (i ? '-' : '') + m.toLowerCase());
+  const node = (window.lucide && window.lucide.icons &&
+    (window.lucide.icons[pascal] || window.lucide.icons[camel] || window.lucide.icons[kebab])) || null;
+  function renderNode(item, key) {
+    if (!Array.isArray(item) || item.length < 2) return null;
+    const [tag, attrs, ...children] = item;
+    return React.createElement(tag, { ...attrs, key }, ...(children || []).map((child, i) => renderNode(child, i)));
+  }
+  return function LucideIcon(props) {
+    const { size = 24, color = 'currentColor', strokeWidth = 2, className, ...rest } = props;
+    const children = node ? node.map((item, i) => renderNode(item, i)) : [
+      React.createElement('circle', { key: 'c', cx: 12, cy: 12, r: 9 }),
+      React.createElement('path', { key: 'p', d: 'M12 8v8M8 12h8' })
+    ];
+    return React.createElement('svg', {
+      xmlns: 'http://www.w3.org/2000/svg', width: size, height: size, viewBox: '0 0 24 24',
+      fill: 'none', stroke: color, strokeWidth, strokeLinecap: 'round', strokeLinejoin: 'round',
+      className, ...rest
+    }, ...children);
+  };
+}
+const IconComponents = {};
+IconComponents.ArrowLeft = makeIconComponent('ArrowLeft');
+IconComponents.BarChart3 = makeIconComponent('BarChart3');
+IconComponents.Bell = makeIconComponent('Bell');
+IconComponents.Bluetooth = makeIconComponent('Bluetooth');
+IconComponents.CalendarDays = makeIconComponent('CalendarDays');
+IconComponents.Check = makeIconComponent('Check');
+IconComponents.CheckCircle2 = makeIconComponent('CheckCircle2');
+IconComponents.ChevronDown = makeIconComponent('ChevronDown');
+IconComponents.ChevronRight = makeIconComponent('ChevronRight');
+IconComponents.Circle = makeIconComponent('Circle');
+IconComponents.CircleHelp = makeIconComponent('CircleHelp');
+IconComponents.Clock3 = makeIconComponent('Clock3');
+IconComponents.Flag = makeIconComponent('Flag');
+IconComponents.GripVertical = makeIconComponent('GripVertical');
+IconComponents.History = makeIconComponent('History');
+IconComponents.Home = makeIconComponent('Home');
+IconComponents.Layers3 = makeIconComponent('Layers3');
+IconComponents.ListChecks = makeIconComponent('ListChecks');
+IconComponents.Minus = makeIconComponent('Minus');
+IconComponents.Moon = makeIconComponent('Moon');
+IconComponents.MoreHorizontal = makeIconComponent('MoreHorizontal');
+IconComponents.Pause = makeIconComponent('Pause');
+IconComponents.Pencil = makeIconComponent('Pencil');
+IconComponents.Play = makeIconComponent('Play');
+IconComponents.Plus = makeIconComponent('Plus');
+IconComponents.Search = makeIconComponent('Search');
+IconComponents.Settings = makeIconComponent('Settings');
+IconComponents.SkipForward = makeIconComponent('SkipForward');
+IconComponents.SlidersHorizontal = makeIconComponent('SlidersHorizontal');
+IconComponents.Sparkles = makeIconComponent('Sparkles');
+IconComponents.Square = makeIconComponent('Square');
+IconComponents.Target = makeIconComponent('Target');
+IconComponents.Timer = makeIconComponent('Timer');
+IconComponents.Trash2 = makeIconComponent('Trash2');
+IconComponents.Trophy = makeIconComponent('Trophy');
+IconComponents.UserRound = makeIconComponent('UserRound');
+IconComponents.Vibrate = makeIconComponent('Vibrate');
+IconComponents.Volume2 = makeIconComponent('Volume2');
+IconComponents.WifiOff = makeIconComponent('WifiOff');
+IconComponents.X = makeIconComponent('X');
+IconComponents.Zap = makeIconComponent('Zap');
+const {ArrowLeft, BarChart3, Bell, Bluetooth, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronRight, Circle, CircleHelp, Clock3, Flag, GripVertical, History, Home, Layers3, ListChecks, Minus, Moon, MoreHorizontal, Pause, Pencil, Play, Plus, Search, Settings, SkipForward, SlidersHorizontal, Sparkles, Square, Target, Timer, Trash2, Trophy, UserRound, Vibrate, Volume2, WifiOff, X, Zap} = IconComponents;
+
+type Page = 'home' | 'tasks' | 'tools' | 'stats' | 'profile';
+type TaskFilter = 'all' | 'today' | 'upcoming' | 'done';
+type Overlay = 'task' | 'session' | 'focus' | 'confirm' | 'history' | 'quests' | 'badges' | 'device' | 'settings' | 'help' | null;
+type Theme = 'night' | 'dawn' | 'mint' | 'slate';
+
+type MicroStep = {
+  id: string;
+  title: string;
+  done: boolean;
+};
+
+type Task = {
+  id: string;
+  title: string;
+  description: string;
+  date: string;
+  duration: number;
+  category: string;
+  steps: MicroStep[];
+  done: boolean;
+  createdAt: number;
+  completedAt?: number;
+};
+
+type SessionLog = {
+  id: string;
+  startedAt: number;
+  endedAt: number;
+  duration: number;
+  taskIds: string[];
+  completedSteps: number;
+  status: 'completed' | 'stopped';
+};
+
+type ActiveSession = {
+  id: string;
+  startedAt: number;
+  duration: number;
+  remaining: number;
+  endAt: number | null;
+  paused: boolean;
+  taskIds: string[];
+  taskIndex: number;
+  stepIndex: number;
+  completedSteps: number;
+  completedTaskIds: string[];
+};
+
+type Settings = {
+  theme: Theme;
+  defaultDuration: number;
+  breakDuration: number;
+  cycles: number;
+  sound: boolean;
+  vibration: boolean;
+  notifications: boolean;
+  focusMode: boolean;
+  name: string;
+  weeklyGoal: number;
+  categories: string[];
+  lastSessionDuration: number;
+  lastSessionBreaks: boolean;
+  lastSessionCycles: number;
+};
+
+type StoredData = {
+  tasks: Task[];
+  sessions: SessionLog[];
+  activeSession: ActiveSession | null;
+  settings: Settings;
+};
+
+type TaskDraft = Omit<Task, 'id' | 'createdAt' | 'completedAt'>;
+
+type NavItem = {
+  id: Page;
+  label: string;
+  icon: LucideIcon;
+};
+
+const STORAGE_KEY = 'clic-productivity-v1';
+const navItems: NavItem[] = [
+  { id: 'home', label: 'Accueil', icon: Home },
+  { id: 'tasks', label: 'Tâches', icon: ListChecks },
+  { id: 'tools', label: 'Outils', icon: Layers3 },
+  { id: 'stats', label: 'Stats', icon: BarChart3 },
+  { id: 'profile', label: 'Profil', icon: UserRound },
+];
+
+const defaultSettings: Settings = {
+  theme: 'night',
+  defaultDuration: 25,
+  breakDuration: 5,
+  cycles: 1,
+  sound: true,
+  vibration: true,
+  notifications: false,
+  focusMode: false,
+  name: '',
+  weeklyGoal: 120,
+  categories: ['Études', 'Travail', 'Personnel', 'Maison'],
+  lastSessionDuration: 25,
+  lastSessionBreaks: true,
+  lastSessionCycles: 1,
+};
+
+function uid(prefix: string): string {
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function localDate(timestamp = Date.now()): string {
+  const date = new Date(timestamp);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function dateLabel(value: string): string {
+  if (value === localDate()) return "Aujourd'hui";
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  if (value === localDate(tomorrow.getTime())) return 'Demain';
+  return new Date(`${value}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+}
+
+function formatMinutes(minutes: number): string {
+  if (minutes < 60) return `${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return rest ? `${hours} h ${rest}` : `${hours} h`;
+}
+
+function formatTimer(seconds: number): string {
+  const safeSeconds = Math.max(0, Math.ceil(seconds));
+  const minutes = Math.floor(safeSeconds / 60);
+  const rest = safeSeconds % 60;
+  return `${String(minutes).padStart(2, '0')}:${String(rest).padStart(2, '0')}`;
+}
+
+function loadData(): StoredData {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { tasks: [], sessions: [], activeSession: null, settings: defaultSettings };
+    const parsed = JSON.parse(raw) as Partial<StoredData>;
+    return {
+      tasks: Array.isArray(parsed.tasks) ? parsed.tasks.filter((task) => task && task.title?.trim().toLowerCase() !== 'sgzh') : [],
+      sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+      activeSession: parsed.activeSession ?? null,
+      settings: { ...defaultSettings, ...(parsed.settings ?? {}) },
+    };
+  } catch {
+    return { tasks: [], sessions: [], activeSession: null, settings: defaultSettings };
+  }
+}
+
+function IconButton({ label, onClick, children, className = '' }: { label: string; onClick: () => void; children: ReactNode; className?: string }) {
+  return <button aria-label={label} className={`icon-button ${className}`} onClick={onClick} type="button">{children}</button>;
+}
+
+function ProgressBar({ value, tone = 'lilac' }: { value: number; tone?: 'lilac' | 'coral' | 'mint' }) {
+  return <div className={`progress-track ${tone}`}><span style={{ width: `${Math.min(100, Math.max(0, value))}%` }} /></div>;
+}
+
+function EmptyState({ icon: Icon, title, description, action, onAction }: { icon: LucideIcon; title: string; description: string; action?: string; onAction?: () => void }) {
+  return <div className="empty-state"><div className="empty-icon"><Icon size={24} /></div><h3>{title}</h3><p>{description}</p>{action && onAction && <button className="button button-dark" type="button" onClick={onAction}><Plus size={17} />{action}</button>}</div>;
+}
+
+function App() {
+  const [data, setData] = useState<StoredData>(() => loadData());
+  const [page, setPage] = useState<Page>('home');
+  const [overlay, setOverlay] = useState<Overlay>(null);
+  const [editingTask, setEditingTask] = useState<Task | null>(null);
+  const [taskFilter, setTaskFilter] = useState<TaskFilter>('today');
+  const [taskSearch, setTaskSearch] = useState('');
+  const [sessionDraft, setSessionDraft] = useState<{ taskIds: string[]; duration: number; customDuration: string; breaks: boolean; cycles: number }>({ taskIds: [], duration: data.settings.lastSessionDuration, customDuration: '', breaks: data.settings.lastSessionBreaks, cycles: data.settings.lastSessionCycles });
+  const [focusSeconds, setFocusSeconds] = useState(120);
+  const [toast, setToast] = useState('');
+  const [historyFilter, setHistoryFilter] = useState<'all' | 'week' | 'month'>('all');
+  const [returnToSession, setReturnToSession] = useState(false);
+
+  const { tasks, sessions, activeSession, settings } = data;
+  const todayTasks = useMemo(() => tasks.filter((task) => task.date === localDate()), [tasks]);
+  const completedToday = todayTasks.filter((task) => task.done).length;
+  const dailyProgress = todayTasks.length ? Math.round((completedToday / todayTasks.length) * 100) : 0;
+  const totalFocusMinutes = useMemo(() => sessions.reduce((sum, session) => sum + Math.round(session.duration / 60), 0), [sessions]);
+  const completedTasks = useMemo(() => tasks.filter((task) => task.done).length, [tasks]);
+  const completedSteps = useMemo(() => tasks.reduce((sum, task) => sum + task.steps.filter((step) => step.done).length, 0), [tasks]);
+  const activeDays = useMemo(() => new Set(sessions.map((session) => localDate(session.startedAt))).size, [sessions]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }, [data]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(''), 2600);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  useEffect(() => {
+    if (!activeSession || activeSession.paused || !activeSession.endAt) return;
+    const tick = () => {
+      const remaining = Math.max(0, (activeSession.endAt as number - Date.now()) / 1000);
+      setData((current) => current.activeSession ? { ...current, activeSession: { ...current.activeSession, remaining } } : current);
+      if (remaining <= 0) finishSession('completed');
+    };
+    tick();
+    const timer = window.setInterval(tick, 1000);
+    return () => window.clearInterval(timer);
+  }, [activeSession?.id, activeSession?.paused, activeSession?.endAt]);
+
+  useEffect(() => {
+    if (!activeSession) return;
+    const onVisibility = () => {
+      if (!document.hidden && activeSession.endAt && !activeSession.paused) {
+        const remaining = Math.max(0, (activeSession.endAt - Date.now()) / 1000);
+        setData((current) => current.activeSession ? { ...current, activeSession: { ...current.activeSession, remaining } } : current);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, [activeSession]);
+
+  const updateSettings = (patch: Partial<Settings>) => setData((current) => ({ ...current, settings: { ...current.settings, ...patch } }));
+  const showToast = (message: string) => setToast(message);
+
+  function openNewTask() {
+    setEditingTask(null);
+    setOverlay('task');
+  }
+
+  function addCategory(category: string) {
+    const cleanCategory = category.trim();
+    if (!cleanCategory || data.settings.categories.includes(cleanCategory)) return cleanCategory;
+    updateSettings({ categories: [...data.settings.categories, cleanCategory] });
+    return cleanCategory;
+  }
+
+  function saveTask(draft: TaskDraft) {
+    if (!draft.title.trim()) return;
+    if (editingTask) {
+      setData((current) => ({ ...current, tasks: current.tasks.map((task) => task.id === editingTask.id ? { ...task, ...draft } : task) }));
+      showToast('Tâche mise à jour');
+    } else {
+      const newTask: Task = { ...draft, id: uid('task'), createdAt: Date.now() };
+      setData((current) => ({ ...current, tasks: [newTask, ...current.tasks] }));
+      if (returnToSession) {
+        setSessionDraft((current) => ({ ...current, taskIds: [...current.taskIds, newTask.id] }));
+        setReturnToSession(false);
+      }
+      showToast('Tâche ajoutée');
+    }
+    setOverlay(returnToSession ? 'session' : null);
+  }
+
+  function deleteTask(taskId: string) {
+    if (!window.confirm('Supprimer cette tâche ?')) return;
+    setData((current) => ({ ...current, tasks: current.tasks.filter((task) => task.id !== taskId) }));
+    showToast('Tâche supprimée');
+  }
+
+  function toggleTask(taskId: string) {
+    setData((current) => ({ ...current, tasks: current.tasks.map((task) => task.id === taskId ? { ...task, done: !task.done, completedAt: !task.done ? Date.now() : undefined } : task) }));
+  }
+
+  function completeTask(taskId: string) {
+    setData((current) => ({ ...current, tasks: current.tasks.map((task) => task.id === taskId ? { ...task, done: true, completedAt: task.completedAt ?? Date.now() } : task) }));
+  }
+
+  function toggleStep(taskId: string, stepId: string) {
+    setData((current) => ({ ...current, tasks: current.tasks.map((task) => {
+      if (task.id !== taskId) return task;
+      const steps = task.steps.map((step) => step.id === stepId ? { ...step, done: !step.done } : step);
+      const done = steps.length > 0 && steps.every((step) => step.done);
+      return { ...task, steps, done: done || (steps.length === 0 ? task.done : false), completedAt: done ? Date.now() : task.completedAt };
+    }) }));
+  }
+
+  function startSession(durationOverride?: number) {
+    const duration = durationOverride ?? (Number(sessionDraft.customDuration) || sessionDraft.duration);
+    if (!duration || duration < 1) {
+      showToast('Choisissez une durée valide');
+      return;
+    }
+    if (data.activeSession) {
+      showToast('Une session est déjà en cours.');
+      setOverlay(null);
+      updateSettings({ focusMode: true });
+      return;
+    }
+    const next: ActiveSession = {
+      id: uid('session'),
+      startedAt: Date.now(),
+      duration: duration * 60,
+      remaining: duration * 60,
+      endAt: Date.now() + duration * 60 * 1000,
+      paused: false,
+      taskIds: sessionDraft.taskIds,
+      taskIndex: 0,
+      stepIndex: 0,
+      completedSteps: 0,
+      completedTaskIds: [],
+    };
+    setData((current) => ({ ...current, activeSession: next, settings: { ...current.settings, lastSessionDuration: duration, lastSessionBreaks: sessionDraft.breaks, lastSessionCycles: sessionDraft.cycles, focusMode: true } }));
+    setOverlay(null);
+    setPage('home');
+    showToast('Session lancée. Un petit pas à la fois.');
+  }
+
+  function finishSession(status: 'completed' | 'stopped') {
+    const current = data.activeSession;
+    if (!current) return;
+    const elapsed = Math.max(0, current.duration - current.remaining);
+    const log: SessionLog = { id: current.id, startedAt: current.startedAt, endedAt: Date.now(), duration: elapsed, taskIds: current.taskIds, completedSteps: current.completedSteps, status };
+    setData((currentData) => ({ ...currentData, activeSession: null, sessions: currentData.sessions.some((session) => session.id === log.id) ? currentData.sessions : [log, ...currentData.sessions], settings: { ...currentData.settings, focusMode: false } }));
+    setOverlay(null);
+    showToast(status === 'completed' ? 'Bien joué. Session terminée.' : 'Temps travaillé gardé.');
+  }
+
+  function pauseSession() {
+    if (!activeSession) return;
+    const remaining = activeSession.endAt ? Math.max(0, (activeSession.endAt - Date.now()) / 1000) : activeSession.remaining;
+    setData((current) => ({ ...current, activeSession: current.activeSession ? { ...current.activeSession, paused: true, remaining, endAt: null } : null }));
+  }
+
+  function resumeSession() {
+    if (!activeSession) return;
+    setData((current) => ({ ...current, activeSession: current.activeSession ? { ...current.activeSession, paused: false, endAt: Date.now() + current.activeSession.remaining * 1000 } : null }));
+  }
+
+  function advanceSessionStep() {
+    if (!activeSession) return;
+    const currentTask = tasks.find((task) => task.id === activeSession.taskIds[activeSession.taskIndex]);
+    if (!currentTask) return;
+    if (currentTask.steps.length && activeSession.stepIndex < currentTask.steps.length) {
+      const step = currentTask.steps[activeSession.stepIndex];
+      if (!step.done) toggleStep(currentTask.id, step.id);
+      const nextStep = activeSession.stepIndex + 1;
+      setData((current) => current.activeSession ? { ...current, activeSession: { ...current.activeSession, stepIndex: nextStep, completedSteps: current.activeSession.completedSteps + (step.done ? 0 : 1) } } : current);
+      if (nextStep >= currentTask.steps.length) showToast('Micro-étapes terminées.');
+      return;
+    }
+    finishCurrentTask();
+  }
+
+  function skipSessionStep() {
+    if (!activeSession) return;
+    const currentTask = tasks.find((task) => task.id === activeSession.taskIds[activeSession.taskIndex]);
+    if (!currentTask) {
+      finishSession('completed');
+      return;
+    }
+    if (!currentTask.steps.length || activeSession.stepIndex >= currentTask.steps.length - 1) {
+      finishCurrentTask();
+      return;
+    }
+    setData((current) => current.activeSession ? { ...current, activeSession: { ...current.activeSession, stepIndex: current.activeSession.stepIndex + 1 } } : current);
+    showToast('Étape passée pour le moment.');
+  }
+
+  function finishCurrentTask() {
+    if (!activeSession) return;
+    const currentTask = tasks.find((task) => task.id === activeSession.taskIds[activeSession.taskIndex]);
+    if (!currentTask) {
+      finishSession('completed');
+      return;
+    }
+    completeTask(currentTask.id);
+    const nextIndex = activeSession.taskIndex + 1;
+    if (nextIndex >= activeSession.taskIds.length) {
+      setData((current) => current.activeSession ? { ...current, activeSession: { ...current.activeSession, taskIndex: current.activeSession.taskIds.length, stepIndex: 0, completedTaskIds: [...current.activeSession.completedTaskIds, currentTask.id] } } : current);
+      showToast('Tâche terminée. Tu peux continuer en concentration libre.');
+      return;
+    }
+    setData((current) => current.activeSession ? { ...current, activeSession: { ...current.activeSession, taskIndex: nextIndex, stepIndex: 0, completedTaskIds: [...current.activeSession.completedTaskIds, ...(currentTask ? [currentTask.id] : [])] } } : current);
+    showToast('Place à la prochaine tâche.');
+  }
+
+  function enterFocusMode() {
+    updateSettings({ focusMode: true });
+    if (document.documentElement.requestFullscreen) void document.documentElement.requestFullscreen().catch(() => undefined);
+  }
+
+  function splitCurrentStep() {
+    if (!currentSessionTask || !currentStep) return;
+    const first = window.prompt('Première action simple', currentStep.title);
+    if (!first?.trim()) return;
+    const second = window.prompt('Action suivante', 'Continuer doucement');
+    if (!second?.trim()) return;
+    setData((current) => ({ ...current, tasks: current.tasks.map((task) => task.id === currentSessionTask.id ? { ...task, steps: task.steps.flatMap((step) => step.id === currentStep.id ? [{ id: uid('step'), title: first.trim(), done: false }, { id: uid('step'), title: second.trim(), done: false }] : [step]) } : task) }));
+    setOverlay(null);
+    showToast('Étape découpée en deux actions.');
+  }
+
+  function chooseFreeAction(action: string) {
+    setOverlay(null);
+    showToast(`Commence par : ${action}`);
+  }
+
+  function resetData() {
+    if (!window.confirm('Réinitialiser toutes les données locales ?')) return;
+    setData({ tasks: [], sessions: [], activeSession: null, settings: defaultSettings });
+    setOverlay(null);
+    showToast('Données réinitialisées');
+  }
+
+  const filteredTasks = useMemo(() => {
+    const search = taskSearch.trim().toLowerCase();
+    return tasks.filter((task) => {
+      const matchesSearch = !search || `${task.title} ${task.description} ${task.category}`.toLowerCase().includes(search);
+      if (!matchesSearch) return false;
+      if (taskFilter === 'done') return task.done;
+      if (taskFilter === 'today') return task.date === localDate() && !task.done;
+      if (taskFilter === 'upcoming') return task.date > localDate() && !task.done;
+      return true;
+    });
+  }, [tasks, taskFilter, taskSearch]);
+
+  const currentSessionTask = activeSession ? tasks.find((task) => task.id === activeSession.taskIds[activeSession.taskIndex]) : undefined;
+  const currentStep = currentSessionTask?.steps[activeSession?.stepIndex ?? 0];
+
+  return (
+    <div className={`app-shell theme-${settings.theme} ${settings.focusMode ? 'focus-layout' : ''}`}>
+      <main className="app-main">
+        {settings.focusMode && activeSession ? <FocusScreen task={currentSessionTask} step={currentStep} session={activeSession} onResume={resumeSession} onPause={pauseSession} onAdvance={advanceSessionStep} onFinishTask={finishCurrentTask} onBlock={() => setOverlay('focus')} onExit={() => setOverlay('confirm')} /> : <>
+          {page === 'home' && <HomePage name={settings.name} tasks={todayTasks} completedToday={completedToday} progress={dailyProgress} activeSession={activeSession} currentTask={currentSessionTask} onStart={() => { if (activeSession) { enterFocusMode(); return; } setSessionDraft((current) => ({ ...current, duration: settings.lastSessionDuration, breaks: settings.lastSessionBreaks, cycles: settings.lastSessionCycles })); setOverlay('session'); }} onResume={enterFocusMode} onBluetooth={() => setOverlay('device')} onCreate={openNewTask} onToggleTask={toggleTask} onOpenTasks={() => { setTaskFilter('today'); setPage('tasks'); }} onOpenQuests={() => setOverlay('quests')} />}
+          {page === 'tasks' && <TasksPage tasks={filteredTasks} allTasks={tasks} filter={taskFilter} search={taskSearch} onFilter={setTaskFilter} onSearch={setTaskSearch} onCreate={openNewTask} onEdit={(task) => { setEditingTask(task); setOverlay('task'); }} onDelete={deleteTask} onToggle={toggleTask} onToggleStep={toggleStep} onStart={(taskId) => { if (activeSession) { enterFocusMode(); return; } setSessionDraft((current) => ({ ...current, taskIds: [taskId] })); setOverlay('session'); }} />} 
+          {page === 'tools' && <ToolsPage onOpen={(next) => setOverlay(next)} onStats={() => setPage('stats')} />}
+          {page === 'stats' && <StatsPage sessions={sessions} tasks={tasks} totalFocusMinutes={totalFocusMinutes} completedTasks={completedTasks} completedSteps={completedSteps} activeDays={activeDays} weeklyGoal={settings.weeklyGoal} onGoalChange={(goal) => updateSettings({ weeklyGoal: goal })} onHistory={() => setOverlay('history')} />}
+          {page === 'profile' && <ProfilePage name={settings.name} tasks={tasks} sessions={sessions} onNameChange={(name) => updateSettings({ name })} onSettings={() => setOverlay('settings')} onDevice={() => setOverlay('device')} onHelp={() => setOverlay('help')} />}
+        </>}
+      </main>
+      {!(settings.focusMode && activeSession) && <NavBar active={page} onChange={setPage} />}
+      {overlay === 'task' && <TaskEditor task={editingTask} categories={settings.categories} onAddCategory={addCategory} onClose={() => { setReturnToSession(false); setOverlay(null); }} onSave={saveTask} />}
+      {overlay === 'session' && <SessionSetup tasks={tasks.filter((task) => !task.done)} draft={sessionDraft} setDraft={setSessionDraft} onCreateTask={() => { setReturnToSession(true); setEditingTask(null); setOverlay('task'); }} onClose={() => setOverlay(null)} onStart={startSession} />}
+      {overlay === 'focus' && <BlockModal hasTask={Boolean(currentSessionTask)} onClose={() => setOverlay(null)} seconds={focusSeconds} setSeconds={setFocusSeconds} onSplit={splitCurrentStep} onChooseAction={chooseFreeAction} onSkip={() => { setOverlay(null); skipSessionStep(); }} />}
+      {overlay === 'confirm' && <ConfirmSessionModal onClose={() => setOverlay(null)} onConfirm={() => finishSession('stopped')} />}
+      {overlay === 'history' && <HistoryModal sessions={sessions} tasks={tasks} filter={historyFilter} setFilter={setHistoryFilter} onClose={() => setOverlay(null)} />}
+      {overlay === 'quests' && <QuestsModal sessions={sessions} tasks={tasks} completedSteps={completedSteps} totalFocusMinutes={totalFocusMinutes} onClose={() => setOverlay(null)} />}
+      {overlay === 'badges' && <BadgesModal sessions={sessions} tasks={tasks} completedSteps={completedSteps} totalFocusMinutes={totalFocusMinutes} activeDays={activeDays} onClose={() => setOverlay(null)} />}
+      {overlay === 'device' && <DeviceModal onClose={() => setOverlay(null)} />}
+      {overlay === 'settings' && <SettingsModal settings={settings} onChange={updateSettings} onReset={resetData} onClose={() => setOverlay(null)} />}
+      {overlay === 'help' && <HelpModal onClose={() => setOverlay(null)} />}
+      {toast && <div className="toast"><CheckCircle2 size={18} />{toast}</div>}
+    </div>
+  );
+}
+
+function AppHeader({ eyebrow, title, subtitle, action }: { eyebrow?: string; title: string; subtitle?: string; action?: ReactNode }) {
+  return <header className="app-header"><div>{eyebrow && <span className="eyebrow">{eyebrow}</span>}<h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</div>{action}</header>;
+}
+
+function HomePage({ name, tasks, completedToday, progress, activeSession, currentTask, onStart, onResume, onBluetooth, onCreate, onToggleTask, onOpenTasks, onOpenQuests }: { name: string; tasks: Task[]; completedToday: number; progress: number; activeSession: ActiveSession | null; currentTask?: Task; onStart: () => void; onResume: () => void; onBluetooth: () => void; onCreate: () => void; onToggleTask: (id: string) => void; onOpenTasks: () => void; onOpenQuests: () => void }) {
+  return <div className="page page-home"><AppHeader eyebrow="Bonjour" title={name ? `Clic, ${name}.` : 'Clic'} subtitle="Démarre, avance, termine." action={<IconButton label="Boîtier Bluetooth" onClick={onBluetooth}><Bluetooth size={20} /></IconButton>} />
+    <section className="start-card"><div><span className="eyebrow">Prêt quand vous l'êtes</span><h2>Un petit pas<br />suffit.</h2></div><button className="start-button" type="button" onClick={onStart}><Play size={22} fill="currentColor" />START</button></section>
+    <section className="soft-card focus-card"><div className="card-icon coral"><Target size={23} /></div><div className="card-copy"><div className="card-heading"><h3>Focus du jour</h3><button type="button" onClick={onOpenTasks}>Tout voir <ChevronRight size={15} /></button></div><p>{tasks.length ? `${completedToday} tâche${completedToday > 1 ? 's' : ''} sur ${tasks.length} terminée${tasks.length > 1 ? 's' : ''}` : 'Votre journée commence par une seule intention.'}</p><div className="progress-line"><ProgressBar value={progress} tone="coral" /><strong>{progress}%</strong></div></div></section>
+    <section className={`resume-card ${activeSession ? 'active' : ''}`}><div className="resume-mark">{activeSession?.paused ? <Pause size={18} /> : <Play size={18} fill="currentColor" />}</div><div className="resume-copy"><span className="eyebrow">{activeSession ? (activeSession.paused ? 'Session en pause' : 'Session en cours') : 'Reprendre ma session'}</span><h3>{activeSession ? currentTask?.title ?? (activeSession.taskIds.length ? 'Concentration libre' : 'Focus libre') : 'Rien en cours'}</h3><p>{activeSession ? `${formatTimer(activeSession.remaining)} restantes` : 'Lancez un focus de quelques minutes.'}</p></div>{activeSession ? <button className="button button-dark small" type="button" onClick={onResume}>{activeSession.paused ? 'Reprendre' : 'Voir ma session'}</button> : <button className="text-action" type="button" onClick={onStart}>Lancer un focus <ChevronRight size={16} /></button>}</section>
+    <div className="section-title"><h2>Mes tâches</h2><button type="button" onClick={onOpenTasks}>Tout voir <ChevronRight size={16} /></button></div>
+    {tasks.length ? <div className="compact-task-list">{tasks.slice(0, 3).map((task) => <CompactTask key={task.id} task={task} onToggle={onToggleTask} />)}</div> : <div className="empty-inline"><div><span className="eyebrow">Aujourd'hui</span><h3>Aucune tâche prévue</h3><p>Libérez votre esprit en déposant une première tâche ici.</p></div><button className="round-add" type="button" onClick={onCreate}><Plus size={20} /></button></div>}
+    <div className="section-title tools-heading"><h2>Mes outils</h2><button type="button" onClick={onOpenQuests}>Quêtes <ChevronRight size={16} /></button></div>
+    <div className="tool-strip"><div className="mini-tool lilac"><Layers3 size={23} /><span>Micro-<br />étapes</span></div><div className="mini-tool blue"><Timer size={23} /><span>Minuteur</span></div><div className="mini-tool gold"><Zap size={23} /><span>Je bloque</span></div></div>
+  </div>;
+}
+
+function CompactTask({ task, onToggle }: { task: Task; onToggle: (id: string) => void }) {
+  const stepDone = task.steps.filter((step) => step.done).length;
+  return <div className="compact-task"><button className="check-button" type="button" onClick={() => onToggle(task.id)}>{task.done ? <Check size={15} /> : <Circle size={21} />}</button><div className="compact-copy"><h3>{task.title}</h3><p>{task.duration ? `${task.duration} min` : 'Sans durée'}{task.category ? ` · ${task.category}` : ''}{task.steps.length ? ` · ${stepDone}/${task.steps.length}` : ''}</p></div><Play size={16} fill="currentColor" /> </div>;
+}
+
+function TasksPage({ tasks, allTasks, filter, search, onFilter, onSearch, onCreate, onEdit, onDelete, onToggle, onToggleStep, onStart }: { tasks: Task[]; allTasks: Task[]; filter: TaskFilter; search: string; onFilter: (filter: TaskFilter) => void; onSearch: (value: string) => void; onCreate: () => void; onEdit: (task: Task) => void; onDelete: (id: string) => void; onToggle: (id: string) => void; onToggleStep: (taskId: string, stepId: string) => void; onStart: (id: string) => void }) {
+  const filters: Array<{ id: TaskFilter; label: string; count: number }> = [
+    { id: 'today', label: "Aujourd'hui", count: allTasks.filter((task) => task.date === localDate() && !task.done).length },
+    { id: 'upcoming', label: 'À venir', count: allTasks.filter((task) => task.date > localDate() && !task.done).length },
+    { id: 'all', label: 'Toutes', count: allTasks.length },
+    { id: 'done', label: 'Terminées', count: allTasks.filter((task) => task.done).length },
+  ];
+  return <div className="page"><AppHeader title="Tâches" subtitle="Organiser, planifier, avancer." action={<IconButton label="Filtres" onClick={() => onFilter('all')}><SlidersHorizontal size={20} /></IconButton>} />
+    <label className="search-field"><Search size={20} /><input value={search} onChange={(event) => onSearch(event.target.value)} placeholder="Rechercher une tâche" /></label>
+    <div className="filter-row">{filters.map((item) => <button key={item.id} className={filter === item.id ? 'selected' : ''} type="button" onClick={() => onFilter(item.id)}>{item.label}<span>{item.count}</span></button>)}</div>
+    <div className="task-list">{tasks.length ? tasks.map((task) => <TaskCard key={task.id} task={task} onEdit={onEdit} onDelete={onDelete} onToggle={onToggle} onToggleStep={onToggleStep} onStart={onStart} />) : <EmptyState icon={ListChecks} title={filter === 'done' ? 'Pas encore de tâche terminée' : 'Votre liste est vide'} description="Créez une tâche qui vous semble assez petite pour commencer maintenant." action="Ajouter une tâche" onAction={onCreate} />}</div>
+    <button className="button button-coral floating-add" type="button" onClick={onCreate}><Plus size={19} />Ajouter une tâche</button>
+  </div>;
+}
+
+function TaskCard({ task, onEdit, onDelete, onToggle, onToggleStep, onStart }: { task: Task; onEdit: (task: Task) => void; onDelete: (id: string) => void; onToggle: (id: string) => void; onToggleStep: (taskId: string, stepId: string) => void; onStart: (id: string) => void }) {
+  const [expanded, setExpanded] = useState(false);
+  const stepDone = task.steps.filter((step) => step.done).length;
+  const progress = task.steps.length ? Math.round((stepDone / task.steps.length) * 100) : task.done ? 100 : 0;
+  return <article className={`task-card ${task.done ? 'completed' : ''}`}><div className="task-card-top"><button className="check-button large" type="button" onClick={() => onToggle(task.id)}>{task.done ? <Check size={17} /> : <Circle size={24} />}</button><div className="task-card-title"><h3>{task.title}</h3><p>{task.description || 'Pas de description'}</p></div><IconButton label="Modifier la tâche" onClick={() => onEdit(task)}><MoreHorizontal size={20} /></IconButton></div><div className="task-meta"><span><Clock3 size={15} />{task.duration ? `${task.duration} min` : 'Libre'}</span><span><CalendarDays size={15} />{dateLabel(task.date)}</span>{task.category && <span>{task.category}</span>}<button type="button" onClick={() => onStart(task.id)}><Play size={14} fill="currentColor" />Focus</button></div>{task.steps.length > 0 && <><button className="steps-toggle" type="button" onClick={() => setExpanded(!expanded)}><span><Layers3 size={16} />{stepDone}/{task.steps.length} micro-étapes</span><ChevronDown size={16} className={expanded ? 'rotate' : ''} /></button><ProgressBar value={progress} />{expanded && <div className="steps-list">{task.steps.map((step) => <div className="step-row" key={step.id}><button className={`step-check ${step.done ? 'done' : ''}`} type="button" onClick={() => onToggleStep(task.id, step.id)}>{step.done && <Check size={13} />}</button><span className={step.done ? 'done-text' : ''}>{step.title}</span></div>)}</div>}</>}<div className="task-actions"><button type="button" onClick={() => onEdit(task)}><Pencil size={14} />Modifier</button><button type="button" onClick={() => onDelete(task.id)}><Trash2 size={14} />Supprimer</button></div></article>;
+}
+
+function ToolsPage({ onOpen, onStats }: { onOpen: (overlay: Exclude<Overlay, 'task' | 'session' | 'focus' | 'confirm' | 'settings' | 'help' | null>) => void; onStats: () => void }) {
+  return <div className="page"><AppHeader title="Outils" subtitle="Tout pour rester concentré." action={<IconButton label="Rechercher un outil" onClick={() => onOpen('history')}><Search size={20} /></IconButton>} />
+    <section><span className="eyebrow section-eyebrow">Productivité</span><div className="productivity-grid"><ToolTile icon={Layers3} label="Micro-étapes" tone="lilac" onClick={() => onOpen('quests')} /><ToolTile icon={Timer} label="Minuteur" tone="blue" onClick={() => onOpen('history')} /><ToolTile icon={Zap} label="Mode focus" tone="gold" onClick={() => onOpen('device')} /></div></section>
+    <section><span className="eyebrow section-eyebrow">Suivi</span><div className="two-grid"><FeatureTile icon={History} title="Historique" description="Mes sessions et mes tâches" onClick={() => onOpen('history')} /><FeatureTile icon={BarChart3} title="Statistiques" description="Suivre ma progression" onClick={onStats} /></div></section>
+    <section><span className="eyebrow section-eyebrow">Progression</span><div className="two-grid"><FeatureTile icon={Target} title="Quêtes" description="Avancer à son rythme" onClick={() => onOpen('quests')} /><FeatureTile icon={Trophy} title="Badges" description="Mes réussites" onClick={() => onOpen('badges')} /></div></section>
+    <section><span className="eyebrow section-eyebrow">Matériel</span><button className="device-banner" type="button" onClick={() => onOpen('device')}><Bluetooth size={25} /><div><strong>Boîtier Clic</strong><span>Créer le lien avec mon bouton</span></div><ChevronRight size={20} /></button></section>
+  </div>;
+}
+
+function ToolTile({ icon: Icon, label, tone, onClick }: { icon: LucideIcon; label: string; tone: string; onClick: () => void }) { return <button className={`tool-tile ${tone}`} type="button" onClick={onClick}><Icon size={31} /><strong>{label}</strong></button>; }
+function FeatureTile({ icon: Icon, title, description, onClick }: { icon: LucideIcon; title: string; description: string; onClick: () => void }) { return <button className="feature-tile" type="button" onClick={onClick}><Icon size={28} /><div><strong>{title}</strong><span>{description}</span></div><ChevronRight size={18} /></button>; }
+
+function StatsPage({ sessions, tasks, totalFocusMinutes, completedTasks, completedSteps, activeDays, weeklyGoal, onGoalChange, onHistory }: { sessions: SessionLog[]; tasks: Task[]; totalFocusMinutes: number; completedTasks: number; completedSteps: number; activeDays: number; weeklyGoal: number; onGoalChange: (goal: number) => void; onHistory: () => void }) {
+  const weekSessions = sessions.filter((session) => Date.now() - session.startedAt < 7 * 24 * 60 * 60 * 1000);
+  const weekMinutes = weekSessions.reduce((sum, session) => sum + Math.round(session.duration / 60), 0);
+  const weekProgress = Math.min(100, Math.round((weekMinutes / Math.max(1, weeklyGoal)) * 100));
+  const average = sessions.length ? Math.round(totalFocusMinutes / sessions.length) : 0;
+  const dayValues = Array.from({ length: 7 }, (_, index) => {
+    const day = new Date();
+    day.setHours(0, 0, 0, 0);
+    day.setDate(day.getDate() - (6 - index));
+    const key = localDate(day.getTime());
+    return { label: day.toLocaleDateString('fr-FR', { weekday: 'short' }).replace('.', ''), minutes: sessions.filter((session) => localDate(session.startedAt) === key).reduce((sum, session) => sum + Math.round(session.duration / 60), 0) };
+  });
+  const maxDay = Math.max(30, ...dayValues.map((day) => day.minutes));
+  return <div className="page"><AppHeader title="Statistiques" subtitle="Observer sa progression, sans pression." action={<IconButton label="Historique" onClick={onHistory}><CalendarDays size={20} /></IconButton>} />
+    <div className="period-tabs"><button className="selected" type="button">7 jours</button><button type="button">30 jours</button><button type="button">Tout</button></div>
+    <div className="stats-top"><div className="stat-card cream"><Clock3 size={22} /><span>Temps de focus</span><strong>{formatMinutes(totalFocusMinutes)}</strong><small>{sessions.length ? `${average} min en moyenne` : 'Votre première session apparaîtra ici'}</small></div><div className="stat-card lilac"><CheckCircle2 size={22} /><span>Tâches terminées</span><strong>{completedTasks}</strong><small>Sur {tasks.length} tâche{tasks.length > 1 ? 's' : ''}</small></div></div>
+    <section className="chart-card"><div className="chart-heading"><div><span className="eyebrow">Cette semaine</span><h2>Temps de focus par jour</h2></div><strong>{formatMinutes(weekMinutes)}</strong></div><div className="bar-chart">{dayValues.map((day) => <div className="bar-column" key={day.label}><div className="bar-value" style={{ height: `${Math.max(4, (day.minutes / maxDay) * 100)}%` }} title={`${day.minutes} minutes`} /><span>{day.label}</span></div>)}</div>{!sessions.length && <div className="chart-empty">Vos vraies sessions feront grandir ce graphique.</div>}</section>
+    <section><div className="section-title"><h2>Mes indicateurs</h2></div><div className="indicator-list"><Indicator icon={Target} label="Taux de réalisation" value={tasks.length ? `${Math.round((completedTasks / tasks.length) * 100)} %` : '0 %'} /><Indicator icon={Zap} label="Micro-étapes terminées" value={`${completedSteps}`} /><Indicator icon={CalendarDays} label="Jours actifs" value={`${activeDays}`} /></div></section>
+    <section className="goal-card"><div className="goal-head"><div><span className="eyebrow">Objectif hebdomadaire</span><h2>{formatMinutes(weeklyGoal)} de concentration</h2></div><input aria-label="Objectif hebdomadaire en minutes" type="number" min="15" step="15" value={weeklyGoal} onChange={(event) => onGoalChange(Math.max(15, Number(event.target.value) || 15))} /></div><ProgressBar value={weekProgress} tone="lilac" /><p>{formatMinutes(weekMinutes)} réalisés cette semaine · {weekProgress}%</p></section>
+  </div>;
+}
+
+function Indicator({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }) { return <div className="indicator"><Icon size={23} /><strong>{label}</strong><span>{value}</span><ChevronRight size={18} /></div>; }
+
+function ProfilePage({ name, tasks, sessions, onNameChange, onSettings, onDevice, onHelp }: { name: string; tasks: Task[]; sessions: SessionLog[]; onNameChange: (name: string) => void; onSettings: () => void; onDevice: () => void; onHelp: () => void }) {
+  const [draftName, setDraftName] = useState(name);
+  return <div className="page"><AppHeader title="Profil" subtitle="Votre espace pour avancer à votre rythme." action={<IconButton label="Paramètres" onClick={onSettings}><Settings size={20} /></IconButton>} /><section className="profile-hero"><div className="avatar">{(name || 'C').slice(0, 1).toUpperCase()}</div><div><span className="eyebrow">Votre espace</span><h2>{name || 'Votre prénom'}</h2><p>Pas de compte, pas de pression.</p></div></section><div className="name-editor"><label>Prénom ou pseudonyme<input value={draftName} onChange={(event) => setDraftName(event.target.value)} placeholder="Comment vous appeler ?" /></label><button className="button button-dark" type="button" onClick={() => onNameChange(draftName.trim())}><Check size={16} />Enregistrer</button></div><div className="profile-stats"><div><strong>{tasks.filter((task) => task.done).length}</strong><span>Tâches terminées</span></div><div><strong>{sessions.length}</strong><span>Sessions</span></div><div><strong>{new Set(sessions.map((session) => localDate(session.startedAt))).size}</strong><span>Jours actifs</span></div></div><div className="profile-menu"><button type="button" onClick={onSettings}><Settings size={20} /><span>Personnaliser Clic</span><ChevronRight size={18} /></button><button type="button" onClick={onDevice}><Bluetooth size={20} /><span>Boîtier physique</span><ChevronRight size={18} /></button><button type="button" onClick={onHelp}><CircleHelp size={20} /><span>À propos et aide</span><ChevronRight size={18} /></button></div><div className="offline-note"><WifiOff size={18} /><span>Vos données restent sur cet appareil.</span></div></div>;
+}
+
+function NavBar({ active, onChange }: { active: Page; onChange: (page: Page) => void }) { return <nav className="bottom-nav">{navItems.map(({ id, label, icon: Icon }) => <button key={id} className={active === id ? 'active' : ''} type="button" onClick={() => onChange(id)}><Icon size={22} /><span>{label}</span></button>)}</nav>; }
+
+function ModalShell({ title, subtitle, onClose, children, wide = false }: { title: string; subtitle?: string; onClose: () => void; children: ReactNode; wide?: boolean }) { return <div className="modal-backdrop"><div className={`modal-sheet ${wide ? 'wide' : ''}`}><div className="modal-head"><div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div><IconButton label="Fermer" onClick={onClose}><X size={20} /></IconButton></div>{children}</div></div>; }
+
+function TaskEditor({ task, categories, onAddCategory, onClose, onSave }: { task: Task | null; categories: string[]; onAddCategory: (category: string) => string; onClose: () => void; onSave: (draft: TaskDraft) => void }) {
+  const [title, setTitle] = useState(task?.title ?? '');
+  const [description, setDescription] = useState(task?.description ?? '');
+  const [date, setDate] = useState(task?.date ?? localDate());
+  const [duration, setDuration] = useState(task?.duration ? String(task.duration) : '');
+  const [category, setCategory] = useState(task?.category ?? '');
+  const [steps, setSteps] = useState<MicroStep[]>(task?.steps ?? []);
+  const [stepInput, setStepInput] = useState('');
+  const [showAdvanced, setShowAdvanced] = useState(Boolean(task?.description || task?.duration || task?.category || task?.steps.length));
+  const addStep = () => { if (!stepInput.trim()) return; setSteps((current) => [...current, { id: uid('step'), title: stepInput.trim(), done: false }]); setStepInput(''); };
+  const addCategory = () => { const value = window.prompt('Nom de la catégorie'); if (!value?.trim()) return; setCategory(onAddCategory(value)); };
+  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); onSave({ title, description, date, duration: Number(duration) || 0, category, steps, done: task?.done ?? false }); };
+  return <ModalShell title={task ? 'Modifier la tâche' : 'Nouvelle tâche'} subtitle="La rendre plus petite, c’est déjà commencer." onClose={onClose} wide><form className="form-stack" onSubmit={submit}><label>Nom de la tâche<input autoFocus required value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Ex. Relire le chapitre 2" /></label><label>Date<input type="date" value={date} onChange={(event) => setDate(event.target.value)} /></label><button className="advanced-toggle" type="button" onClick={() => setShowAdvanced(!showAdvanced)}><span>{showAdvanced ? 'Masquer les options' : 'Ajouter des détails'}</span><ChevronDown size={16} className={showAdvanced ? 'rotate' : ''} /></button>{showAdvanced && <div className="advanced-fields"><label>Description <span className="muted">facultative</span><textarea value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Ce qui doit être fait, en quelques mots" rows={3} /></label><div className="form-grid"><label>Durée <span className="muted">en minutes</span><input type="number" min="0" value={duration} onChange={(event) => setDuration(event.target.value)} placeholder="25" /></label><label>Catégorie<select value={category} onChange={(event) => setCategory(event.target.value)}><option value="">Sans catégorie</option>{categories.map((item) => <option key={item}>{item}</option>)}</select><button className="inline-link" type="button" onClick={addCategory}><Plus size={14} />Créer une catégorie</button></label></div><div className="form-section"><div className="form-section-head"><div><strong>Micro-étapes</strong><span>Ajoutez-les une par une, simplement.</span></div><Layers3 size={20} /></div><div className="step-input"><input value={stepInput} onChange={(event) => setStepInput(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); addStep(); } }} placeholder="Ex. Sortir mon cahier" /><button type="button" onClick={addStep}><Plus size={17} /></button></div>{steps.length > 0 && <div className="draft-steps">{steps.map((step, index) => <div key={step.id}><GripVertical size={16} /><span>{index + 1}</span><input value={step.title} onChange={(event) => setSteps((current) => current.map((item) => item.id === step.id ? { ...item, title: event.target.value } : item))} /><button aria-label="Supprimer la micro-étape" type="button" onClick={() => setSteps((current) => current.filter((item) => item.id !== step.id))}><X size={15} /></button></div>)}</div>}</div></div>}<div className="modal-actions"><button className="button button-ghost" type="button" onClick={onClose}>Annuler</button><button className="button button-coral" type="submit"><Check size={17} />{task ? 'Enregistrer' : 'Ajouter'}</button></div></form></ModalShell>;
+}
+
+function formatDurationLabel(seconds: number): string {
+  const total = Math.max(0, Math.round(seconds));
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const rest = total % 60;
+  if (hours) return `${hours} h ${String(minutes).padStart(2, '0')}`;
+  if (rest) return `${minutes} min ${String(rest).padStart(2, '0')} s`;
+  return `${minutes} min`;
+}
+
+function SessionSetup({ tasks, draft, setDraft, onCreateTask, onClose, onStart }: { tasks: Task[]; draft: { taskIds: string[]; duration: number; customDuration: string; breaks: boolean; cycles: number }; setDraft: (draft: { taskIds: string[]; duration: number; customDuration: string; breaks: boolean; cycles: number }) => void; onCreateTask: () => void; onClose: () => void; onStart: (durationOverride?: number) => void }) {
+  const [showAdvanced, setShowAdvanced] = useState(false);
+  const [showDuration, setShowDuration] = useState(false);
+  const toggle = (id: string) => setDraft({ ...draft, taskIds: draft.taskIds.includes(id) ? draft.taskIds.filter((taskId) => taskId !== id) : [...draft.taskIds, id] });
+  const setDuration = (seconds: number) => setDraft({ ...draft, duration: seconds / 60, customDuration: '' });
+  return <><ModalShell title="Préparer un focus" subtitle="Choisis juste ce qui compte maintenant." onClose={onClose} wide><div className="session-form"><div className="session-intro"><div className="session-orb"><Timer size={28} /></div><div><strong>{draft.taskIds.length ? `${draft.taskIds.length} tâche${draft.taskIds.length > 1 ? 's' : ''} sélectionnée${draft.taskIds.length > 1 ? 's' : ''}` : 'Focus rapide'}</strong><span>Le temps choisi couvre toute la session.</span></div></div><button className="duration-row" type="button" onClick={() => setShowDuration(true)}><span><Timer size={18} />Durée</span><strong>{formatDurationLabel(draft.duration * 60)}<ChevronRight size={17} /></strong></button><div className="field-group"><div className="field-label"><strong>Tâches à accompagner</strong><span>facultatif</span></div><div className="session-task-list">{tasks.length ? <>{tasks.map((task) => <button className={draft.taskIds.includes(task.id) ? 'selected' : ''} key={task.id} type="button" onClick={() => toggle(task.id)}><span className="session-task-check">{draft.taskIds.includes(task.id) && <Check size={13} />}</span><span><strong>{task.title}</strong><small>{task.duration ? `${task.duration} min` : 'Sans durée'} · {task.steps.length} micro-étape{task.steps.length > 1 ? 's' : ''}</small></span></button>)}<button className="add-task-inline" type="button" onClick={onCreateTask}><Plus size={17} />Ajouter une tâche</button></> : <div className="session-empty"><ListChecks size={22} /><strong>Aucune tâche ouverte</strong><span>Tu peux lancer un focus libre ou créer une tâche.</span><button className="button button-coral" type="button" onClick={onCreateTask}><Plus size={16} />Créer une tâche</button><button className="text-action" type="button" onClick={() => setDraft({ ...draft, taskIds: [] })}>Ou lancer un focus libre</button></div>}</div></div><button className="advanced-toggle" type="button" onClick={() => setShowAdvanced(!showAdvanced)}><span>Options avancées</span><ChevronDown size={16} className={showAdvanced ? 'rotate' : ''} /></button>{showAdvanced && <div className="advanced-session-options"><div className="setting-row"><div><strong>Pauses entre les cycles</strong><span>Pause de 5 minutes</span></div><button className={`toggle ${draft.breaks ? 'on' : ''}`} type="button" aria-label="Activer les pauses" onClick={() => setDraft({ ...draft, breaks: !draft.breaks })}><span /></button></div><div className="setting-row"><div><strong>Nombre de cycles</strong><span>Pour garder un rythme doux</span></div><div className="stepper"><button type="button" onClick={() => setDraft({ ...draft, cycles: Math.max(1, draft.cycles - 1) })}><Minus size={15} /></button><strong>{draft.cycles}</strong><button type="button" onClick={() => setDraft({ ...draft, cycles: Math.min(8, draft.cycles + 1) })}><Plus size={15} /></button></div></div></div>}<button className="button button-coral full" type="button" onClick={() => onStart()}><Play size={18} fill="currentColor" />Démarrer le focus</button></div></ModalShell>{showDuration && <DurationPicker seconds={draft.duration * 60} onClose={() => setShowDuration(false)} onStart={(seconds) => { setDuration(seconds); setShowDuration(false); onStart(seconds / 60); }} />}</>;
+}
+
+function DurationPicker({ seconds, onClose, onStart }: { seconds: number; onClose: () => void; onStart: (seconds: number) => void }) {
+  const [digits, setDigits] = useState(String(Math.round(seconds)).padStart(6, '0').slice(-6));
+  const raw = digits.padStart(6, '0').slice(-6);
+  const hours = Number(raw.slice(0, 2));
+  const minutes = Number(raw.slice(2, 4));
+  const secs = Number(raw.slice(4, 6));
+  const totalSeconds = Math.min(99 * 3600 + 59 * 60 + 59, hours * 3600 + minutes * 60 + secs);
+  const press = (value: string) => setDigits((current) => `${current}${value}`.slice(-6));
+  const erase = () => setDigits((current) => current.slice(0, -1).padStart(6, '0'));
+  return <ModalShell title="Durée" subtitle="Règle ton temps comme une horloge." onClose={onClose}><div className="duration-display"><div><strong>{String(Math.floor(totalSeconds / 3600)).padStart(2, '0')}</strong><span>Heures</span></div><b>:</b><div><strong>{String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0')}</strong><span>Minutes</span></div><b>:</b><div><strong>{String(totalSeconds % 60).padStart(2, '0')}</strong><span>Secondes</span></div></div><div className="quick-durations">{[['1m', 60], ['5m', 300], ['10m', 600], ['15m', 900]].map(([label, value]) => <button key={label} type="button" onClick={() => { setDigits(String(Number(value)).padStart(6, '0')); }}>{label}</button>)}</div><button className="button button-coral full" type="button" disabled={totalSeconds === 0} onClick={() => onStart(totalSeconds)}>Commencer</button><div className="numeric-pad">{['1', '2', '3', '4', '5', '6', '7', '8', '9', '00', '0'].map((key) => <button key={key} type="button" onClick={() => press(key)}>{key}</button>)}<button type="button" onClick={erase}><Trash2 size={18} /></button></div></ModalShell>;
+}
+
+function FocusScreen({ task, step, session, onResume, onPause, onAdvance, onFinishTask, onBlock, onExit }: { task?: Task; step?: MicroStep; session: ActiveSession; onResume: () => void; onPause: () => void; onAdvance: () => void; onFinishTask: () => void; onBlock: () => void; onExit: () => void }) {
+  const totalSteps = task?.steps.length ?? 0;
+  const stepIsComplete = Boolean(task && totalSteps > 0 && session.stepIndex >= totalSteps);
+  const progress = session.duration ? Math.min(1, Math.max(0, (session.duration - session.remaining) / session.duration)) : 0;
+  const encouragement = progress >= 1 ? 'Bien joué.' : progress >= .5 ? 'Déjà la moitié.' : 'Commence doucement.';
+  const circumference = 2 * Math.PI * 112;
+  return <div className="focus-screen"><button className="focus-close" type="button" aria-label="Quitter la session" onClick={onExit}><X size={21} /></button><div className="focus-content"><div className="focus-ring"><svg viewBox="0 0 240 240" aria-hidden="true"><circle className="ring-background" cx="120" cy="120" r="112" /><circle className="ring-progress" cx="120" cy="120" r="112" strokeDasharray={circumference} strokeDashoffset={circumference * (1 - progress)} /></svg><div className="focus-ring-center"><strong>{formatTimer(session.remaining)}</strong><span>restantes</span></div></div><div className="focus-title"><h2>{task?.title ?? 'Focus libre'}</h2>{task && <p>Étape {Math.min(session.stepIndex + 1, totalSteps)} sur {totalSteps} · {step?.title ?? (stepIsComplete ? 'Étapes terminées' : 'À commencer')}</p>}<span>{encouragement}</span></div>{task && totalSteps > 0 && <button className={`focus-step-card ${stepIsComplete ? 'complete' : ''}`} type="button" onClick={stepIsComplete ? onFinishTask : onAdvance}><span className={`focus-step-check ${stepIsComplete ? 'checked' : ''}`}>{stepIsComplete && <Check size={20} />}</span><span>{stepIsComplete ? 'Terminer la tâche' : step?.title ?? 'Étape suivante'}</span><ChevronRight size={18} /></button>}<div className="focus-actions"><button className="focus-main-button" type="button" onClick={session.paused ? onResume : onPause}>{session.paused ? <Play size={22} fill="currentColor" /> : <Pause size={22} fill="currentColor" />}{session.paused ? 'Reprendre' : 'Pause'}</button><button className="focus-secondary-button" type="button" onClick={onBlock}><CircleHelp size={19} />Je bloque</button></div></div></div>;
+}
+
+function BlockModal({ hasTask, onClose, seconds, setSeconds, onSplit, onChooseAction, onSkip }: { hasTask: boolean; onClose: () => void; seconds: number; setSeconds: (value: number) => void; onSplit: () => void; onChooseAction: (action: string) => void; onSkip: () => void }) {
+  const [running, setRunning] = useState(false);
+  useEffect(() => { if (!running || seconds <= 0) return; const timer = window.setInterval(() => setSeconds(Math.max(0, seconds - 1)), 1000); return () => window.clearInterval(timer); }, [running, seconds, setSeconds]);
+  const options = hasTask ? [{ icon: Layers3, title: 'Découper cette étape', description: 'La transformer en deux actions plus simples.', action: onSplit }, { icon: Timer, title: '2 minutes seulement', description: running ? `Encore ${formatTimer(seconds)}` : 'Commencer juste pendant deux minutes.', action: () => setRunning(!running) }, { icon: SkipForward, title: 'Passer cette étape', description: 'La laisser de côté sans la valider.', action: onSkip }] : ['Ouvrir le document', 'Écrire une première phrase', 'Rassembler le matériel', 'Faire juste le premier geste'].map((title) => ({ icon: Sparkles, title, description: 'Une action simple pour amorcer le mouvement.', action: () => onChooseAction(title) }));
+  return <ModalShell title="Je bloque" subtitle="Pas besoin de forcer. Choisis un chemin plus doux." onClose={onClose}><div className="block-options">{options.map((option) => <button type="button" key={option.title} onClick={option.action}><div className="option-icon lilac"><option.icon size={21} /></div><div><strong>{option.title}</strong><span>{option.description}</span></div><ChevronRight size={18} /></button>)}</div></ModalShell>;
+}
+
+function ConfirmSessionModal({ onClose, onConfirm }: { onClose: () => void; onConfirm: () => void }) { return <ModalShell title="Terminer la session ?" subtitle="Le temps travaillé est gardé." onClose={onClose}><div className="modal-actions confirm-actions"><button className="button button-ghost" type="button" onClick={onClose}>Continuer</button><button className="button button-coral" type="button" onClick={onConfirm}>Terminer</button></div></ModalShell>; }
+
+function HistoryModal({ sessions, tasks, filter, setFilter, onClose }: { sessions: SessionLog[]; tasks: Task[]; filter: 'all' | 'week' | 'month'; setFilter: (filter: 'all' | 'week' | 'month') => void; onClose: () => void }) {
+  const filtered = sessions.filter((session) => filter === 'all' || Date.now() - session.startedAt < (filter === 'week' ? 7 : 30) * 24 * 60 * 60 * 1000);
+  return <ModalShell title="Historique" subtitle="Vos vrais moments de concentration." onClose={onClose}><div className="filter-row compact"><button className={filter === 'week' ? 'selected' : ''} type="button" onClick={() => setFilter('week')}>7 jours</button><button className={filter === 'month' ? 'selected' : ''} type="button" onClick={() => setFilter('month')}>30 jours</button><button className={filter === 'all' ? 'selected' : ''} type="button" onClick={() => setFilter('all')}>Tout</button></div>{filtered.length ? <div className="history-list">{filtered.map((session) => <div className="history-item" key={session.id}><div className="history-date"><strong>{new Date(session.startedAt).toLocaleDateString('fr-FR', { day: 'numeric' })}</strong><span>{new Date(session.startedAt).toLocaleDateString('fr-FR', { month: 'short' })}</span></div><div><strong>{session.taskIds.length ? session.taskIds.map((id) => tasks.find((task) => task.id === id)?.title ?? 'Tâche supprimée').join(', ') : 'Focus libre'}</strong><span>{formatMinutes(Math.round(session.duration / 60))} · {session.completedSteps} micro-étape{session.completedSteps > 1 ? 's' : ''}</span></div><span className={`status-pill ${session.status}`}>{session.status === 'completed' ? 'Terminé' : 'Arrêté'}</span></div>)}</div> : <EmptyState icon={History} title="Pas encore d'historique" description="Votre première session terminée apparaîtra ici." />}</ModalShell>;
+}
+
+function QuestsModal({ sessions, tasks, completedSteps, totalFocusMinutes, onClose }: { sessions: SessionLog[]; tasks: Task[]; completedSteps: number; totalFocusMinutes: number; onClose: () => void }) {
+  const today = localDate();
+  const todayTasks = tasks.filter((task) => task.createdAt && localDate(task.createdAt) === today).length;
+  const todaySessions = sessions.filter((session) => localDate(session.startedAt) === today).length;
+  const quests = [{ icon: Plus, title: 'Créer sa première tâche', description: 'Déposer une intention pour aujourd’hui.', value: Math.min(todayTasks, 1), target: 1 }, { icon: CheckCircle2, title: 'Terminer une tâche', description: 'Faire avancer une chose jusqu’au bout.', value: Math.min(tasks.filter((task) => task.done && localDate(task.completedAt ?? 0) === today).length, 1), target: 1 }, { icon: Timer, title: 'Réaliser une session', description: 'S’offrir un moment de concentration.', value: Math.min(todaySessions, 1), target: 1 }, { icon: Layers3, title: 'Valider trois micro-étapes', description: 'Avancer en petits mouvements.', value: Math.min(completedSteps, 3), target: 3 }, { icon: Clock3, title: 'Atteindre 25 minutes', description: 'Un focus calme, à votre mesure.', value: Math.min(totalFocusMinutes, 25), target: 25 }];
+  return <ModalShell title="Quêtes" subtitle="Des repères, jamais des reproches." onClose={onClose}><div className="quest-list">{quests.map((quest) => <div className={`quest-item ${quest.value >= quest.target ? 'complete' : ''}`} key={quest.title}><div className="quest-icon"><quest.icon size={19} /></div><div className="quest-main"><div><strong>{quest.title}</strong><span>{quest.description}</span></div><b>{quest.value}/{quest.target}</b><ProgressBar value={(quest.value / quest.target) * 100} tone="lilac" /></div></div>)}</div></ModalShell>;
+}
+
+function BadgesModal({ sessions, tasks, completedSteps, totalFocusMinutes, activeDays, onClose }: { sessions: SessionLog[]; tasks: Task[]; completedSteps: number; totalFocusMinutes: number; activeDays: number; onClose: () => void }) {
+  const badges = [{ icon: Play, title: 'Premier Clic', rule: 'Première session réalisée', unlocked: sessions.length > 0 }, { icon: Layers3, title: 'Premier pas', rule: 'Première micro-étape terminée', unlocked: completedSteps > 0 }, { icon: Flag, title: 'Mission accomplie', rule: 'Première tâche terminée', unlocked: tasks.some((task) => task.done) }, { icon: Zap, title: 'En mouvement', rule: 'Cinq tâches terminées', unlocked: tasks.filter((task) => task.done).length >= 5 }, { icon: Clock3, title: 'Une heure de focus', rule: '60 minutes cumulées', unlocked: totalFocusMinutes >= 60 }, { icon: Sparkles, title: 'Concentration', rule: '10 heures cumulées', unlocked: totalFocusMinutes >= 600 }, { icon: CalendarDays, title: 'Régularité', rule: 'Trois jours actifs', unlocked: activeDays >= 3 }, { icon: Trophy, title: 'Persévérance', rule: 'Sept jours actifs', unlocked: activeDays >= 7 }];
+  return <ModalShell title="Badges" subtitle="Chaque petite avancée compte." onClose={onClose}><div className="badge-grid">{badges.map((badge) => <div className={`badge-card ${badge.unlocked ? 'unlocked' : ''}`} key={badge.title}><div className="badge-icon"><badge.icon size={25} /></div><strong>{badge.title}</strong><span>{badge.rule}</span>{badge.unlocked && <CheckCircle2 size={15} />}</div>)}</div></ModalShell>;
+}
+
+function DeviceModal({ onClose }: { onClose: () => void }) { return <ModalShell title="Boîtier Clic" subtitle="Une commande simple, sans sortir de votre rythme." onClose={onClose}><div className="device-preview"><div className="device-shape"><div className="device-dot" /><div className="device-button" /></div><div className="device-status"><span className="status-dot" />Non connecté</div><p>La connexion Bluetooth sera activée lorsque le véritable boîtier sera intégré. Clic ne simule jamais une connexion.</p></div><div className="device-actions"><button className="button button-dark" type="button" onClick={() => undefined}><Bluetooth size={17} />Connecter</button><button className="button button-ghost" type="button" onClick={() => undefined}>Tester</button></div><div className="command-list"><div><span>1 clic</span><strong>Étape suivante</strong></div><div><span>2 clics</span><strong>Terminer la tâche</strong></div><div><span>Appui long</span><strong>Pause ou reprise</strong></div></div><div className="connection-help"><CircleHelp size={18} /><span>Gardez le boîtier à proximité et ouvrez les permissions Bluetooth de votre téléphone.</span></div></ModalShell>; }
+
+function SettingsModal({ settings, onChange, onReset, onClose }: { settings: Settings; onChange: (patch: Partial<Settings>) => void; onReset: () => void; onClose: () => void }) { return <ModalShell title="Paramètres" subtitle="Une expérience qui vous ressemble." onClose={onClose}><div className="settings-stack"><div className="settings-block"><div className="settings-block-title"><Moon size={19} /><strong>Apparence</strong></div><div className="theme-grid">{(['night', 'dawn', 'mint', 'slate'] as Theme[]).map((theme) => <button key={theme} className={`theme-choice ${theme} ${settings.theme === theme ? 'selected' : ''}`} type="button" onClick={() => onChange({ theme })}><span />{theme === 'night' ? 'Nuit' : theme === 'dawn' ? 'Aube' : theme === 'mint' ? 'Menthe' : 'Ardoise'}</button>)}</div></div><div className="settings-block"><div className="settings-block-title"><Timer size={19} /><strong>Focus par défaut</strong></div><div className="form-grid"><label>Durée<input type="number" min="1" value={settings.defaultDuration} onChange={(event) => onChange({ defaultDuration: Math.max(1, Number(event.target.value) || 1) })} /></label><label>Pause<input type="number" min="0" value={settings.breakDuration} onChange={(event) => onChange({ breakDuration: Math.max(0, Number(event.target.value) || 0) })} /></label></div></div><SettingToggle icon={Volume2} title="Sons" description="Un signal discret quand une session se termine." value={settings.sound} onChange={() => onChange({ sound: !settings.sound })} /><SettingToggle icon={Vibrate} title="Vibrations" description="Utiliser le retour haptique quand il est disponible." value={settings.vibration} onChange={() => onChange({ vibration: !settings.vibration })} /><SettingToggle icon={Bell} title="Notifications" description="Recevoir un rappel local pour vos sessions." value={settings.notifications} onChange={() => onChange({ notifications: !settings.notifications })} /><div className="settings-link"><div><strong>Mode concentration</strong><span>Masquer la navigation pendant une session.</span></div><button className={`toggle ${settings.focusMode ? 'on' : ''}`} type="button" onClick={() => onChange({ focusMode: !settings.focusMode })}><span /></button></div><button className="danger-button" type="button" onClick={onReset}><Trash2 size={16} />Réinitialiser les données locales</button></div></ModalShell>; }
+function SettingToggle({ icon: Icon, title, description, value, onChange }: { icon: LucideIcon; title: string; description: string; value: boolean; onChange: () => void }) { return <div className="settings-link"><div className="setting-with-icon"><Icon size={19} /><div><strong>{title}</strong><span>{description}</span></div></div><button className={`toggle ${value ? 'on' : ''}`} type="button" onClick={onChange}><span /></button></div>; }
+function HelpModal({ onClose }: { onClose: () => void }) { return <ModalShell title="À propos de Clic" subtitle="Commencer vaut mieux que tout organiser." onClose={onClose}><div className="help-content"><div className="help-mark"><Sparkles size={25} /></div><h3>Clic aide à passer à l’action.</h3><p>Transformez une tâche impressionnante en un prochain geste simple, puis laissez le minuteur vous accompagner. Clic fonctionne sans inscription et garde vos données sur cet appareil.</p><div className="help-principles"><div><Target size={18} /><span>Commencer petit</span></div><div><Layers3 size={18} /><span>Découper sans culpabiliser</span></div><div><Clock3 size={18} /><span>Progresser à votre rythme</span></div></div></div></ModalShell>; }
+
+
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
